@@ -1,0 +1,131 @@
+<%- include('../../partials/header', { title: title, activeNav: 'admin' }) %>
+
+<!-- We will re-use styles from auth.css, but add some for the table -->
+<style>
+    .admin-section {
+        padding: 60px 0;
+        background-color: var(--bg-gray);
+        min-height: calc(100vh - 144px);
+    }
+    .admin-card {
+        background: var(--bg-white);
+        border-radius: var(--radius-lg);
+        padding: 32px;
+        box-shadow: var(--shadow-lg);
+        border: 1px solid var(--border);
+    }
+    .admin-card h2 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 24px;
+        color: var(--text-dark);
+    }
+    
+    /* Table Styles */
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .admin-table th, .admin-table td {
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+    }
+    .admin-table th {
+        background-color: var(--bg-light);
+        color: var(--text-gray);
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+    .admin-table td {
+        color: var(--text-dark);
+        font-size: 14px;
+    }
+    
+    /* Status Badges */
+    .status-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 12px;
+    }
+    .status-pending { background-color: #fffbeb; color: #d97706; }
+    .status-verified { background-color: #f0fdf4; color: #16a34a; }
+    .status-suspended { background-color: #fef2f2; color: #dc2626; }
+
+    /* Alert Message Styles */
+    .alert-success {
+        background-color: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0;
+        padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: 16px; font-size: 14px;
+    }
+    .alert-danger {
+        background-color: #fef2f2; color: #dc2626; border: 1px solid #fecaca;
+        padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: 16px; font-size: 14px;
+    }
+</style>
+
+<main class="admin-section">
+    <div class="container">
+        <div class="admin-card">
+            <h2><%= __('admin.landlord_requests', "Landlord Verification") %></h2>
+
+            <!-- Flash Messages -->
+            <% if (typeof error_msg !== 'undefined' && error_msg && error_msg.length > 0) { %>
+                <div class="alert-danger"><%= error_msg %></div>
+            <% } %>
+            <% if (typeof success_msg !== 'undefined' && success_msg && success_msg.length > 0) { %>
+                <div class="alert-success"><%= success_msg %></div>
+            <% } %>
+
+            <div style="overflow-x: auto;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th><%= __('admin.name', 'Name') %></th>
+                            <th><%= __('admin.email', 'Email') %></th>
+                            <th><%= __('admin.phone', 'Phone') %></th>
+                            <th><%= __('admin.status', 'Status') %></th>
+                            <th><%= __('admin.action', 'Action') %></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (landlords.length > 0) { %>
+                            <% landlords.forEach(landlord => { %>
+                                <tr>
+                                    <td><%= landlord.first_name %> <%= landlord.last_name %></td>
+                                    <td><%= landlord.email %></td>
+                                    <td><%= landlord.phone %></td>
+                                    <td>
+                                        <% if (landlord.verification_status === 'pending') { %>
+                                            <span class="status-badge status-pending"><%= __('admin.pending', 'Pending') %></span>
+                                        <% } else if (landlord.verification_status === 'verified') { %>
+                                            <span class="status-badge status-verified"><%= __('admin.verified', 'Verified') %></span>
+                                        <% } else { %>
+                                            <span class="status-badge status-suspended"><%= __('admin.suspended', 'Suspended') %></span>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <a href="/admin/user/<%= landlord.id %>" class="btn-outline" style="padding: 6px 12px; font-size: 13px;">
+                                            <%= __('admin.view', 'View') %>
+                                        </a>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: var(--text-gray); padding: 24px;">
+                                    <%= __('admin.no_landlords', 'No landlords found.') %>
+                                </td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+            
+        </div>
+    </div>
+</main>
+
+<%- include('../../partials/footer') %>

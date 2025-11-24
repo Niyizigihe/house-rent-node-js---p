@@ -1,0 +1,283 @@
+<%- include('../partials/header', { title: title, activeNav: 'home' }) %>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i>
+                    <span><%= __('hero.trusted') %></span>
+                </div>
+                <h1><%= __('app.slogan') %></h1>
+                <p><%= __('hero.subtitle') %></p>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">
+                            <% 
+                                let totalCount = 0;
+                                propertyCounts.forEach(item => totalCount += item.count);
+                            %>
+                            <%= totalCount.toLocaleString() %>+
+                        </span>
+                        <span class="stat-label"><%= __('stats.properties_listed') %></span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">8</span>
+                        <span class="stat-label"><%= __('stats.cities_covered') %></span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label"><%= __('stats.verified_landlords') %></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Card -->
+    <div class="search-wrapper">
+        <div class="container">
+            <div class="search-card">
+                <div class="search-tabs">
+                    <button class="tab active" data-tab="rent"><%= __('search.rent') %></button>
+                    <button class="tab" data-tab="buy"><%= __('search.buy') %></button>
+                    <button class="tab" data-tab="commercial"><%= __('search.commercial') %></button>
+                </div>
+                
+                <form class="search-grid" action="/properties" method="GET">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <%= __('hero.search_placeholder') %>
+                        </label>
+                        <input type="text" name="location" class="form-input" placeholder="<%= __('hero.search_placeholder') %>">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-home"></i>
+                            <%= __('hero.property_type') %>
+                        </label>
+                        <select name="type" class="form-select">
+                            <option value=""><%= __('hero.any_type') %></option>
+                            <option value="ghetto"><%= __('property_types.ghettos') %></option>
+                            <option value="single_room"><%= __('property_types.single_rooms') %></option>
+                            <option value="apartment"><%= __('property_types.apartments') %></option>
+                            <option value="house"><%= __('property_types.houses') %></option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <%= __('hero.min_price') %>
+                        </label>
+                        <input type="number" name="min_price" class="form-input" placeholder="0 RWF" min="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-bed"></i>
+                            <%= __('hero.bedrooms') %>
+                        </label>
+                        <select name="bedrooms" class="form-select">
+                            <option value=""><%= __('hero.any') %></option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3+</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn-search">
+                        <i class="fas fa-search"></i>
+                        <%= __('hero.search_properties') %>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Property Types -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><%= __('property_types.title') %></h2>
+                <p class="section-subtitle"><%= __('property_types.subtitle') %></p>
+            </div>
+            
+            <div class="types-grid">
+                <a href="/properties?type=ghetto" class="type-card">
+                    <div class="type-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3><%= __('property_types.ghettos') %></h3>
+                    <p class="type-count">
+                        <% 
+                            const ghettoCount = propertyCounts.find(p => p.property_type === 'ghetto');
+                        %>
+                        <%= (ghettoCount ? ghettoCount.count : 0) %>+ <%= __('property_types.available') %>
+                    </p>
+                </a>
+                
+                <a href="/properties?type=single_room" class="type-card">
+                    <div class="type-icon">
+                        <i class="fas fa-door-closed"></i>
+                    </div>
+                    <h3><%= __('property_types.single_rooms') %></h3>
+                    <p class="type-count">
+                        <% 
+                            const roomCount = propertyCounts.find(p => p.property_type === 'single_room');
+                        %>
+                        <%= (roomCount ? roomCount.count : 0) %>+ <%= __('property_types.available') %>
+                    </p>
+                </a>
+                
+                <a href="/properties?type=apartment" class="type-card">
+                    <div class="type-icon">
+                        <i class="fas fa-city"></i>
+                    </div>
+                    <h3><%= __('property_types.apartments') %></h3>
+                    <p class="type-count">
+                        <% 
+                            const apartmentCount = propertyCounts.find(p => p.property_type === 'apartment');
+                        %>
+                        <%= (apartmentCount ? apartmentCount.count : 0) %>+ <%= __('property_types.available') %>
+                    </p>
+                </a>
+                
+                <a href="/properties?type=house" class="type-card">
+                    <div class="type-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3><%= __('property_types.houses') %></h3>
+                    <p class="type-count">
+                        <% 
+                            const houseCount = propertyCounts.find(p => p.property_type === 'house');
+                        %>
+                        <%= (houseCount ? houseCount.count : 0) %>+ <%= __('property_types.available') %>
+                    </p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Properties -->
+    <section class="section" style="background: var(--bg-white);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><%= __('featured.title') %></h2>
+                <p class="section-subtitle"><%= __('featured.subtitle') %></p>
+            </div>
+            
+            <% if (featuredProperties.length > 0) { %>
+                <div class="properties-grid">
+                    <% featuredProperties.forEach(property => { %>
+                        <a href="/properties/<%= property.id %>" class="property-card">
+                            <div class="property-image">
+                                <img src="<%= property.primary_image || '/images/placeholder-property.jpg' %>" 
+                                     alt="<%= property.title %>" 
+                                     loading="lazy">
+                                <div class="property-badge">
+                                    <%= __(`property.badge.${property.property_type}`) %>
+                                </div>
+                                <button class="property-favorite" onclick="toggleFavorite(event, <%= property.id %>)">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="property-content">
+                                <h3 class="property-title"><%= property.title %></h3>
+                                <div class="property-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span><%= property.location %>, <%= property.district %></span>
+                                </div>
+                                <div class="property-price">
+                                    <%= new Intl.NumberFormat('en-RW').format(property.price) %> RWF 
+                                    <span>/ <%= property.period %></span>
+                                </div>
+                                <div class="property-features">
+                                    <div class="feature">
+                                        <i class="fas fa-bed"></i>
+                                        <span><%= property.bedrooms || __('property.studio') %></span> 
+                                    </div>
+
+                                    <% if (property.bathrooms) { %>
+                                        <div class="feature">
+                                            <i class="fas fa-bath"></i>
+                                            <span><%= property.bathrooms %></span>
+                                        </div>
+                                    <% } %>
+
+                                    <% if (property.area_sqft) { %>
+                                        <div class="feature">
+                                            <i class="fas fa-ruler-combined"></i>
+                                            <span><%= property.area_sqft %> m²</span>
+                                        </div>
+                                    <% } %>
+
+                                </div>
+                            </div>
+                        </a>
+                    <% }); %>
+                </div>
+            <% } else { %>
+                <div class="no-properties">
+                    <i class="fas fa-home fa-3x"></i>
+                    <h3><%= __('common.no_properties') %></h3>
+                    <p><%= __('common.check_back') %></p>
+                </div>
+            <% } %>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><%= __('features.title') %></h2>
+                <p class="section-subtitle"><%= __('features.subtitle') %></p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-check"></i>
+                    </div>
+                    <h3><%= __('features.verified.title') %></h3>
+                    <p><%= __('features.verified.description') %></p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3><%= __('features.instant.title') %></h3>
+                    <p><%= __('features.instant.description') %></p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3><%= __('features.support.title') %></h3>
+                    <p><%= __('features.support.description') %></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2><%= __('cta.title') %></h2>
+            <p><%= __('cta.subtitle') %></p>
+            <div class="cta-buttons">
+                <a href="/properties" class="btn-white"><%= __('cta.browse') %></a>
+                <% if (!user) { %>
+                    <a href="/auth/register" class="btn-outline-white"><%= __('cta.register') %></a>
+                <% } %>
+            </div>
+        </div>
+    </section>
+
+<%- include('../partials/footer') %>

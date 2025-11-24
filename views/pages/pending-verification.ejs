@@ -1,0 +1,107 @@
+<%- include('../partials/header', { title: title, activeNav: '' }) %>
+
+<!-- Re-using auth page styles -->
+<style>
+    .auth-section {
+        padding: 60px 0;
+        background-color: var(--bg-gray);
+        min-height: calc(100vh - 144px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .auth-card {
+        max-width: 560px;
+        margin: 0 auto;
+        background: var(--bg-white);
+        border-radius: var(--radius-lg);
+        padding: 40px;
+        box-shadow: var(--shadow-lg);
+        border: 1px solid var(--border);
+        text-align: center;
+    }
+    .auth-card i {
+        font-size: 48px;
+        margin-bottom: 24px;
+    }
+    .auth-card h2 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: var(--text-dark);
+    }
+    .auth-card p {
+        color: var(--text-gray);
+        font-size: 16px;
+        line-height: 1.6;
+        margin-bottom: 24px;
+    }
+    .status-badge {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 24px;
+    }
+    .status-pending {
+        background-color: #fffbeb;
+        color: #d97706;
+    }
+    .status-suspended {
+        background-color: #fef2f2;
+        color: #dc2626;
+    }
+    .message-box {
+        background-color: var(--bg-gray);
+        border: 1px solid var(--border);
+        padding: 16px;
+        border-radius: var(--radius-sm);
+        text-align: left;
+        color: var(--text-dark);
+    }
+</style>
+
+<main class="auth-section">
+    <div class="container">
+        <div class="auth-card">
+
+            <% if (user.verification_status === 'pending') { %>
+                <!-- Pending State -->
+                <i class="fas fa-clock" style="color: var(--primary);"></i>
+                <h2><%= __('auth.pending.title', 'Account Verification Pending') %></h2>
+                <span class="status-badge status-pending">
+                    <%= __('auth.pending.status_pending', 'Pending') %>
+                </span>
+                <p>
+                    <%= __('auth.pending.message', 'Your landlord account is currently under review by our team. We will notify you by email once the verification is complete. This usually takes 1-2 business days.') %>
+                </p>
+
+            <% } else if (user.verification_status === 'suspended') { %>
+                <!-- Suspended State -->
+                <i class="fas fa-gavel" style="color: #dc2626;"></i>
+                <h2><%= __('auth.pending.title_suspended', 'Account Suspended') %></h2>
+                <span class="status-badge status-suspended">
+                    <%= __('auth.pending.status_suspended', 'Suspended') %>
+                </span>
+                <p>
+                    <%= __('auth.pending.message_suspended', 'Your landlord account has been suspended. Please review the message from our admin team below.') %>
+                </p>
+
+                <% if (user.verification_message) { %>
+                    <div class="message-box">
+                        <strong><%= __('auth.pending.admin_message', 'Message from Admin:') %></strong>
+                        <p style="margin-top: 8px; margin-bottom: 0;"><%= user.verification_message %></p>
+                    </div>
+                <% } %>
+                
+            <% } %>
+
+            <a href="/auth/logout" class="btn-primary" style="margin-top: 32px;">
+                <%= __('navigation.logout') %>
+            </a>
+        </div>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>

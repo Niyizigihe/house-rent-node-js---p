@@ -1,0 +1,106 @@
+<%- include('../partials/header', { title: title, activeNav: 'properties' }) %>
+
+<style>
+    .page-section {
+        padding: 60px 0;
+        background-color: var(--bg-light);
+    }
+    .page-header {
+        text-align: center;
+        margin-bottom: 48px;
+    }
+    .page-header h1 {
+        font-size: 36px;
+        font-weight: 700;
+        color: var(--text-dark);
+    }
+    /* Re-using the properties-grid style from style.css */
+    .alert-danger {
+        background-color: #fef2f2;
+        color: #dc2626;
+        border: 1px solid #fecaca;
+        padding: 12px 16px;
+        border-radius: var(--radius-sm);
+        margin-bottom: 16px;
+        font-size: 14px;
+    }
+</style>
+
+<main class="page-section">
+    <div class="container">
+        <div class="page-header">
+            <h1><%= title %></h1>
+            <p class="section-subtitle"><%= __('properties.browse_all', 'Browse all available properties') %></p>
+        </div>
+
+        <!-- Flash Messages -->
+        <%- include('../partials/flash-messages') %>
+
+        <!-- 
+          This is the list page. It re-uses the .properties-grid and .property-card
+          styles from your main style.css file.
+        -->
+        <% if (typeof properties !== 'undefined' && properties.length > 0) { %>
+            <div class="properties-grid">
+                <% properties.forEach(property => { %>
+                    <a href="/properties/<%= property.id %>" class="property-card">
+                        <div class="property-image">
+                            <!-- Each 'property' has its 'primary_image' from the index.js query -->
+                            <img src="<%= property.primary_image || 'https://placehold.co/400x220/e2e8f0/64748b?text=No+Image' %>" 
+                                 alt="<%= property.title %>" 
+                                 loading="lazy">
+                            <div class="property-badge">
+                                <%= __(`property.badge.${property.property_type}`) %>
+                            </div>
+                            
+                            <!-- We can't add to favorites if not logged in, but JS will handle the message -->
+                            <button class="property-favorite" onclick="toggleFavorite(event, <%= property.id %>)">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="property-content">
+                            <h3 class="property-title"><%= property.title %></h3>
+                            <div class="property-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span><%= property.location %>, <%= property.district %></span>
+                            </div>
+                            <div class="property-price">
+                                <%= new Intl.NumberFormat('en-RW').format(property.price) %> <%= property.currency %>
+                                <span>/ <%= __('properties.period_list.' + property.period) %></span>
+                            </div>
+                            <div class="property-features">
+                                <div class="feature">
+                                    <i class="fas fa-bed"></i>
+                                    <span><%= property.bedrooms || __('property.studio') %></span>
+                                </div>
+                                <% if (property.bathrooms && property.bathrooms > 0) { %>
+                                    <div class="feature">
+                                        <i class="fas fa-bath"></i>
+                                        <span><%= property.bathrooms %></span>
+                                    </div>
+                                <% } %>
+                                <% if (property.area_sqft) { %>
+                                    <div class="feature">
+                                        <i class="fas fa-ruler-combined"></i>
+                                        <span><%= property.area_sqft %> sqft</span>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+                    </a>
+                <% }); %>
+            </div>
+        <% } else { %>
+            <div style="text-align: center; padding: 40px; color: var(--text-gray);">
+                <i class="fas fa-home fa-3x" style="margin-bottom: 16px;"></i>
+                <h3><%= __('common.no_properties') %></h3>
+                <p><%= __('common.check_back') %></p>
+            </div>
+        <% } %>
+
+        <!-- TODO: Add pagination controls here if you have totalPages > 1 -->
+
+    </div>
+</main>
+
+<%- include('../partials/footer') %>

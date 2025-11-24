@@ -1,0 +1,284 @@
+{
+  "app": {
+    "name": "Rwanda House Rent",
+    "slogan": "Pata Nyumba ya Ndoto Yako nchini Rwanda"
+  },
+  "navigation": {
+    "home": "Mwanzo",
+    "properties": "Mali",
+    "about": "Kuhusu Sisi",
+    "contact": "Wasiliana",
+    "login": "Ingia",
+    "signup": "Jisajili",
+    "logout": "Toka",
+    "profile": "Wasifu",
+    "my_properties": "Mali Zangu",
+    "favorites": "Vipendwa",
+    "ghettos": "Ghetto",
+    "single_rooms": "Vyumba Vya Mtu Mmoja",
+    "apartments": "Apartments",
+    "houses": "Nyumba",
+    "admin_panel": "Jopo la Admin"
+  },
+  "hero": {
+    "trusted": "Inaaminiwa na maelfu ya wapangaji nchini Rwanda",
+    "subtitle": "Gundua mali zilizothibitishwa kutoka kwa wamiliki wa nyumba wanaoaminika kote katika miji mikuu. Nyumba yako kamili ni utafutaji tu.",
+    "search_placeholder": "Ingiza jiji au wilaya",
+    "property_type": "Aina ya Mali",
+    "any_type": "Aina Zote",
+    "min_price": "Bei ya Chini",
+    "bedrooms": "Vyumba",
+    "any": "Yoyote",
+    "search_properties": "Tafuta"
+  },
+  "search": {
+    "rent": "Kodi",
+    "buy": "Nunua",
+    "commercial": "Biashara"
+  },
+  "property_types": {
+    "title": "Vinjari kwa Aina ya Mali",
+    "subtitle": "Pata mali inayofaa mahitaji yako",
+    "ghettos": "Ghetto",
+    "single_rooms": "Vyumba Vya Mtu Mmoja",
+    "apartments": "Apartments",
+    "houses": "Nyumba",
+    "available": "inapatikana"
+  },
+  "featured": {
+    "title": "Mali Zilizoangaziwa",
+    "subtitle": "Mali zilizochaguliwa kwa ajili yako tu"
+  },
+  "property": {
+    "badge": {
+      "single_room": "Chumba Kimoja",
+      "ghetto": "Ghetto",
+      "apartment": "Apartment",
+      "house": "Nyumba",
+      "commercial": "Biashara"
+    },
+    "studio": "Studio",
+    "view_details": "Tazama Maelezo"
+  },
+  "properties": {
+    "add_new": "Ongeza Mali Mpya",
+    "add_title": "Ongeza Mali Mpya",
+    "image": "Picha",
+    "title": "Kichwa",
+    "price": "Bei",
+    "status": "Hali",
+    "actions": "Vitendo",
+    "edit": "Hariri",
+    "no_properties_landlord": "Bado hujaorodhesha mali yoyote.",
+    "add_success": "Mali imeorodheshwa! Sasa inasubiri idhini ya admin.",
+    "add_image": "Ongeza Picha",
+    "image_info": "Ongeza hadi picha 10 (Max 5MB kila moja). Picha ya kwanza itakuwa kuu.",
+    "image_limit_reached": "Upeo wa picha 10 umefikiwa",
+    "primary_image": "Kuu",
+    "map_error": "Imeshindwa kupakia ramani. Angalia API key yako.",
+    "submit_property": "Wasilisha Mali kwa Uhakiki",
+    "type": "Aina ya Mali",
+    "currency": "Sarafu",
+    "period": "Kipindi",
+    "bedrooms": "Vyumba",
+    "bathrooms": "Bafu",
+    "area": "Eneo (sqft)",
+    "location": "Mahali (Anwani Kuu)",
+    "district": "Wilaya",
+    "sector": "Sekta (Si lazima)",
+    "cell": "Seli (Si lazima)",
+    "map_info": "Si lazima: Bofya ramani ili kuweka alama, au buruta alama.",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "description": "Maelezo",
+    "browse_all": "Vinjari mali zote zinazopatikana",
+    "details_placeholder": "Maelezo ya mali kwa ID",
+    "edit_title": "Hariri Mali",
+    "edit_success": "Mali imesasishwa.",
+    "status_update_success": "Hali ya mali imesasishwa.",
+    "delete_success": "Mali imefutwa.",
+    "delete_error": "Imeshindwa kufuta mali.",
+    "error.not_found_or_auth": "Mali haipatikani au hauna ruhusa.",
+    "error.image_limit_exceeded": "Upeo wa picha (10) umefikiwa. Futa picha kabla ya kuongeza mpya.",
+    "change_status": "Hali",
+    "delete": "Futa",
+    "save_changes": "Hifadhi Mabadiliko",
+    "current_images": "Picha za Sasa",
+    "image_delete_info": "Chagua kisanduku ili kufuta picha unapohifadhi.",
+    "no_images_current": "Hakuna picha zilizopakiwa kwa mali hii.",
+    "add_new_images": "Ongeza Picha Mpya",
+    "new_image": "Mpya",
+    "modal_status.title": "Badilisha Hali ya Mali",
+    "modal_status.desc": "Sasisha upatikanaji wa mali yako. (Kumbuka: Mali zinazosubiri idhini ya admin haziwezi kubadilishwa.)",
+    "modal_delete.title": "Futa Mali",
+    "modal_delete.desc1": "Una uhakika unataka kufuta mali hii?",
+    "modal_delete.desc2": "Kitendo hiki ni cha kudumu na hakiwezi kutenduliwa.",
+    "modal.cancel": "Ghairi",
+    "modal.update": "Sasisha",
+    "todo": "Ukurasa huu ni kishika nafasi. Bado unahitaji kupata maelezo kamili ya mali (picha, maelezo, vistawishi, n.k.) kutoka kwa hifadhidata katika faili yako ya routes/properties.js na kuyapitisha kwenye mwonekano huu.",
+    "section": {
+      "basic": "Taarifa za Msingi",
+      "location": "Mahali",
+      "amenities": "Vistawishi",
+      "proximity": "Ukaribu (Si lazima)",
+      "images": "Picha za Mali"
+    },
+    "placeholder": {
+      "title": "k.m., Apartment nzuri ya vyumba 2 Kacyiru",
+      "description": "Elezea mali yako kwa undani. Taja sifa kuu, sheria, na maeneo ya karibu.",
+      "location": "k.m., Kacyiru, KG 123 St"
+    },
+    "period_list": {
+      "monthly": "Kila Mwezi",
+      "daily": "Kila Siku",
+      "weekly": "Kila Wiki",
+      "yearly": "Kila Mwaka"
+    },
+    "amenities": {
+      "furnished": "Ina Samani",
+      "kitchen": "Jiko",
+      "bathroom": "Bafu",
+      "internet": "Internet",
+      "water": "Maji",
+      "electricity": "Umeme",
+      "parking": "Maegesho",
+      "security": "Usalama"
+    },
+    "proximity": {
+      "university": "Chuo Kikuu Karibu",
+      "school": "Shule Karibu",
+      "hospital": "Hospitali Karibu",
+      "market": "Soko Karibu"
+    },
+    "status_list": {
+      "pending": "Inasubiri",
+      "active": "Inafanya kazi",
+      "rented": "Imekodishwa",
+      "inactive": "Haifanyi kazi"
+    },
+    "error": {
+      "file_size": "Picha ni kubwa sana. Upeo ni 5MB.",
+      "title_required": "Kichwa kinahitajika",
+      "title_length": "Kichwa lazima kiwe na herufi 10-255",
+      "desc_required": "Maelezo yanahitajika",
+      "desc_length": "Maelezo lazima yawe na angalau herufi 50",
+      "type_invalid": "Tafadhali chagua aina halali ya mali",
+      "price_invalid": "Tafadhali ingiza bei halali (lazima iwe > 0)",
+      "currency_invalid": "Tafadhali chagua sarafu halali",
+      "period_invalid": "Tafadhali chagua kipindi halali cha malipo",
+      "location_required": "Anwani kuu inahitajika",
+      "district_required": "Wilaya inahitajika",
+      "image_required": "Lazima upakie angalau picha moja"
+    }
+  },
+  "features": {
+    "title": "Kwa Nini Utuchague",
+    "subtitle": "Furahia jukwaa bora la kukodisha mali nchini Rwanda",
+    "verified": {
+      "title": "100% Imethibitishwa",
+      "description": "Kila mali inathibitishwa kikamilifu ili kuhakikisha ubora na uhalisi kwa amani yako ya akili."
+    },
+    "instant": {
+      "title": "Uwekaji Nafasi wa Papo Hapo",
+      "description": "Pata na uweke nafasi ya nyumba yako kamili kwa dakika na mchakato wetu rahisi wa uwekaji nafasi."
+    },
+    "support": {
+      "title": "Msaada 24/7",
+      "description": "Timu yetu ya usaidizi ipo tayari kukusaidia kwa maswali au shida zozote."
+    }
+  },
+  "stats": {
+    "properties_listed": "Mali Zilizoorodheshwa",
+    "cities_covered": "Miji Iliyopo",
+    "verified_landlords": "Wamiliki Waliothibitishwa"
+  },
+  "cta": {
+    "title": "Uko Tayari Kupata Nyumba Yako Kamili?",
+    "subtitle": "Jiunge na maelfu ya wapangaji walioridhika waliopata nyumba ya ndoto zao kupitia jukwaa letu",
+    "browse": "Vinjari Mali",
+    "register": "Fungua Akaunti"
+  },
+  "footer": {
+    "description": "Mshirika wako unayemwamini katika kupata nyumba kamili nchini Rwanda. Tunaunganisha wapangaji na mali zilizothibitishwa kote katika miji mikuu.",
+    "quick_links": "Njia za Haraka",
+    "properties": "Aina za Mali",
+    "contact_info": "Maelezo ya Mawasiliano",
+    "rights_reserved": "Haki zote zimehifadhiwa"
+  },
+  "common": {
+    "no_properties": "Hakuna Mali Zilizopatikana",
+    "check_back": "Angalia tena baadaye kwa orodha mpya",
+    "server_error": "Hitilafu ya Seva",
+    "server_error_message": "Hitilafu isiyotarajiwa imetokea. Tafadhali jaribu tena baadaye."
+  },
+  "auth": {
+    "register": "Jisajili",
+    "login": "Ingia",
+    "login_subtitle": "Karibu tena! Ingia kwenye akaunti yako.",
+    "register_subtitle": "Fungua akaunti yako ili kuanza.",
+    "email": "Anwani ya Barua Pepe",
+    "password": "Nenosiri",
+    "no_account": "Huna akaunti?",
+    "signup_now": "Jisajili sasa",
+    "already_account": "Tayari una akaunti?",
+    "login_now": "Ingia sasa",
+    "first_name": "Jina la Kwanza",
+    "last_name": "Jina la Mwisho",
+    "phone": "Simu",
+    "i_am_a": "Mimi ni...",
+    "tenant": "Mpangaji (Natafuta nyumba)",
+    "landlord": "Mwenye Nyumba (Napangisha nyumba)",
+    "confirm_password": "Thibitisha Nenosiri",
+    "register_success": "Usajili umefanikiwa! Tafadhali ingia.",
+    "register_error": "Hitilafu imetokea wakati wa usajili. Tafadhali jaribu tena.",
+    "login_error": "Hitilafu imetokea. Tafadhali jaribu tena.",
+    "invalid_credentials": "Barua pepe au nenosiri si sahihi.",
+    "first_name_required": "Jina la kwanza linahitajika",
+    "first_name_length": "Jina la kwanza lazima liwe na herufi 2-100",
+    "last_name_required": "Jina la mwisho linahitajika",
+    "last_name_length": "Jina la mwisho lazima liwe na herufi 2-100",
+    "email_invalid": "Tafadhali ingiza anwani sahihi ya barua pepe",
+    "email_in_use": "Anwani hii ya barua pepe tayari inatumika",
+    "phone_invalid": "Nambari halali ya simu ya Rwanda inahitajika (k.m., +2507... au 07...)",
+    "password_length": "Nenosiri lazima liwe na angalau herufi 8",
+    "password_complexity": "Nenosiri lazima liwe na herufi kubwa, herufi ndogo, na nambari",
+    "password_mismatch": "Nenosiri hazifanani",
+    "user_type_invalid": "Tafadhali chagua aina halali ya mtumiaji",
+    "password_required": "Nenosiri inahitajika",
+    "please_log_in": "Tafadhali ingia ili kuona ukurasa huu.",
+    "not_authorized": "Hauruhusiwi kuona ukurasa huu.",
+    "pending": {
+      "title": "Uthibitishaji wa Akaunti Unasubiri",
+      "title_suspended": "Akaunti Imesimamishwa",
+      "status_pending": "Inasubiri",
+      "status_suspended": "Imesimamishwa",
+      "message": "Akaunti yako ya mwenye nyumba inakaguliwa na timu yetu. Tutakujulisha kwa barua pepe pindi uthibitishaji utakapokamilika. Hii huchukua siku 1-2 za kazi.",
+      "message_suspended": "Akaunti yako ya mwenye nyumba imesimamishwa. Tafadhali pitia ujumbe kutoka kwa timu yetu ya admin hapa chini.",
+      "admin_message": "Ujumbe kutoka kwa Admin:"
+    }
+  },
+  "admin": {
+    "dashboard_title": "Dashibodi ya Admin",
+    "landlord_requests": "Uthibitishaji wa Wenyenyumba",
+    "name": "Jina",
+    "email": "Barua Pepe",
+    "phone": "Simu",
+    "status": "Hali",
+    "action": "Kitendo",
+    "view": "Tazama",
+    "pending": "Inasubiri",
+    "verified": "Imethibitishwa",
+    "suspended": "Imesimamishwa",
+    "no_landlords": "Hakuna wenyenyumba walipatikana.",
+    "user_details": "Maelezo ya Mwenyenyumba",
+    "current_message": "Ujumbe wa Sasa",
+    "update_status": "Sasisha Hali",
+    "reason_for_suspension": "Sababu (kama inasimamishwa)",
+    "reason_placeholder": "Ingiza sababu ya kusimamisha...",
+    "submit_update": "Wasilisha Mabadiliko",
+    "user_not_found": "Mwenyenyumba hapatikani.",
+    "invalid_status": "Hali iliyochaguliwa si sahihi.",
+    "update_success_msg": "Hali ya mwenyenyumba imesasishwa.",
+    "update_error_msg": "Imeshindwa kusasisha hali ya mwenyenyumba."
+  }
+}

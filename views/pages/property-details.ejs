@@ -1,0 +1,310 @@
+<%- include('../partials/header', { title: title, activeNav: 'properties' }) %>
+
+<style>
+    .page-section {
+        padding: 40px 0 60px;
+        background-color: var(--bg-light);
+    }
+    .details-grid {
+        display: grid;
+        grid-template-columns: 2.5fr 1.5fr;
+        gap: 32px;
+        align-items: flex-start;
+    }
+    .property-content {
+        background: var(--bg-white);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border);
+        overflow: hidden;
+    }
+    
+    /* Image Gallery */
+    .gallery-container {
+        width: 100%;
+    }
+    .gallery-main-image {
+        width: 100%;
+        height: 450px;
+        background-color: var(--bg-gray);
+    }
+    .gallery-main-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .gallery-thumbnails {
+        display: flex;
+        gap: 8px;
+        padding: 12px;
+        background: var(--bg-white);
+        overflow-x: auto;
+    }
+    .thumb {
+        width: 80px;
+        height: 60px;
+        border-radius: var(--radius-sm);
+        border: 2px solid var(--border);
+        cursor: pointer;
+        opacity: 0.7;
+        transition: var(--transition);
+    }
+    .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 5px;
+    }
+    .thumb:hover, .thumb.active {
+        border-color: var(--primary);
+        opacity: 1;
+    }
+
+    /* Property Info */
+    .property-info {
+        padding: 32px;
+    }
+    .property-info .property-badge {
+        /* Re-using style from style.css */
+        position: static;
+        display: inline-block;
+        font-size: 13px;
+        margin-bottom: 12px;
+    }
+    .property-info h1 {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--text-dark);
+        line-height: 1.3;
+        margin-bottom: 8px;
+    }
+    .property-info .property-location {
+        /* Re-using style from style.css */
+        font-size: 16px;
+        margin-bottom: 24px;
+    }
+    .property-info .property-price {
+        /* Re-using style from style.css */
+        font-size: 32px;
+        margin-bottom: 24px;
+    }
+
+    /* Sections */
+    .section-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-top: 24px;
+        margin-bottom: 16px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border);
+    }
+    .details-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        font-size: 15px;
+    }
+    .details-list li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text-dark);
+    }
+    .details-list li i {
+        color: var(--primary);
+        width: 18px;
+        text-align: center;
+    }
+    .property-description {
+        color: var(--text-gray);
+        line-height: 1.7;
+        font-size: 15px;
+    }
+
+    /* Landlord Card (Sidebar) */
+    .sidebar-card {
+        background: var(--bg-white);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border);
+        padding: 24px;
+        position: sticky;
+        top: 100px; /* 72px header + 28px margin */
+    }
+    .landlord-info {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+    .landlord-avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--primary);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        font-weight: 600;
+    }
+    .landlord-name h4 {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text-dark);
+    }
+    .landlord-name p {
+        font-size: 14px;
+        color: var(--text-gray);
+    }
+
+    @media (max-width: 900px) {
+        .details-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    @media (max-width: 600px) {
+        .gallery-main-image {
+            height: 300px;
+        }
+        .property-info {
+            padding: 24px;
+        }
+        .details-list {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<main class="page-section">
+    <div class="container">
+        
+        <div class="details-grid">
+            <!-- Left Column: Images and Details -->
+            <div class="property-content">
+                <!-- Image Gallery -->
+                <div class="gallery-container">
+                    <div class="gallery-main-image">
+                        <img src="<%= images.length > 0 ? images[0].image_url : 'https://placehold.co/800x450/e2e8f0/64748b?text=No+Image' %>" 
+                             alt="<%= property.title %>"
+                             id="mainImage">
+                    </div>
+                    <% if (images.length > 1) { %>
+                        <div class="gallery-thumbnails">
+                            <% images.forEach((img, index) => { %>
+                                <div class="thumb <%= index === 0 ? 'active' : '' %>" onclick="changeImage('<%= img.image_url %>', this)">
+                                    <img src="<%= img.image_url %>" alt="Thumbnail <%= index + 1 %>">
+                                </div>
+                            <% }); %>
+                        </div>
+                    <% } %>
+                </div>
+
+                <!-- Property Info -->
+                <div class="property-info">
+                    <div class="property-badge">
+                        <%= __(`property.badge.${property.property_type}`) %>
+                    </div>
+                    <h1><%= property.title %></h1>
+                    <div class="property-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><%= property.location %>, <%= property.district %></span>
+                    </div>
+                    <div class="property-price">
+                        <%= new Intl.NumberFormat('en-RW').format(property.price) %> <%= property.currency %>
+                        <span>/ <%= __('properties.period_list.' + property.period) %></span>
+                    </div>
+
+                    <!-- Key Details -->
+                    <h3 class="section-title"><%= __('properties.key_details', 'Key Details') %></h3>
+                    <ul class="details-list" style="list-style: none; padding: 0;">
+                        <li><i class="fas fa-bed"></i> <%= property.bedrooms || 0 %> <%= __('properties.bedrooms_count', 'Bedrooms') %></li>
+                        <li><i class="fas fa-bath"></i> <%= property.bathrooms || 0 %> <%= __('properties.bathrooms_count', 'Bathrooms') %></li>
+                        <% if (property.area_sqft) { %>
+                            <li><i class="fas fa-ruler-combined"></i> <%= property.area_sqft %> sqft</li>
+                        <% } %>
+                    </ul>
+                    
+                    <!-- Description -->
+                    <h3 class="section-title"><%= __('properties.description', 'Description') %></h3>
+                    <p class="property-description">
+                        <%= property.description.replace(/\n/g, '<br>') %>
+                    </p>
+
+                    <!-- Amenities -->
+                    <h3 class="section-title"><%= __('properties.section.amenities', 'Amenities') %></h3>
+                    <ul class="details-list" style="list-style: none; padding: 0;">
+                        <% if (property.is_furnished) { %><li><i class="fas fa-check"></i> <%= __('properties.amenities.furnished', 'Furnished') %></li><% } %>
+                        <% if (property.has_kitchen) { %><li><i class="fas fa-check"></i> <%= __('properties.amenities.kitchen', 'Kitchen') %></li><% } %>
+                        <% if (property.has_bathroom) { %><li><i class="fas fa-check"></i> <%= __('properties.amenities.bathroom', 'Bathroom') %></li><% } %>
+                        <% if (property.has_internet) { %><li><i class="fas fa-check"></i> <%= __('properties.amenities.internet', 'Internet') %></li><% } %>
+                        <% if (property.has_water) { %><li><i class="fas fa-check"></i> <%= __('properties.amenities.water', 'Water') %></li><% } %>
+                        <% if (property.has_electricity) { %><li><i class="fas fa-check"></i> <%= __('properties.amenities.electricity', 'Electricity') %></li><% } %>
+                        <% if (property.has_parking) { %><li><i class="fas fa-check"></i> <%= __('properties.amenities.parking', 'Parking') %></li><% } %>
+                        <% if (property.has_security) { %><li><i class="fas fa-check"></i> <%= __('properties.amenities.security', 'Security') %></li><% } %>
+                    </ul>
+                    
+                    <!-- Proximity -->
+                    <% 
+                        const proximities = [];
+                        if (property.proximity_university) proximities.push({ label: __('properties.proximity.university'), value: property.proximity_university });
+                        if (property.proximity_school) proximities.push({ label: __('properties.proximity.school'), value: property.proximity_school });
+                        if (property.proximity_hospital) proximities.push({ label: __('properties.proximity.hospital'), value: property.proximity_hospital });
+                        if (property.proximity_market) proximities.push({ label: __('properties.proximity.market'), value: property.proximity_market });
+                    %>
+                    <% if (proximities.length > 0) { %>
+                        <h3 class="section-title"><%= __('properties.section.proximity', 'Proximity') %></h3>
+                        <ul class="details-list" style="list-style: none; padding: 0;">
+                            <% proximities.forEach(item => { %>
+                                <li>
+                                    <i class="fas fa-map-pin"></i> 
+                                    <%= item.label %>: <strong style="margin-left: 5px;"><%= item.value %></strong>
+                                </li>
+                            <% }); %>
+                        </ul>
+                    <% } %>
+
+                </div>
+            </div>
+
+            <!-- Right Column: Landlord Card -->
+            <aside>
+                <div class="sidebar-card">
+                    <div class="landlord-info">
+                        <div class="landlord-avatar">
+                            <%= landlord.first_name[0].toUpperCase() %>
+                        </div>
+                        <div class="landlord-name">
+                            <h4><%= landlord.first_name %> <%= landlord.last_name %></h4>
+                            <p><%= __('properties.landlord', 'Landlord') %></p>
+                        </div>
+                    </div>
+
+                    <a href="mailto:<%= landlord.email %>" class="btn-primary" style="width: 100%; text-align: center; margin-bottom: 12px;">
+                        <i class="fas fa-envelope"></i> <%= __('properties.contact.email', 'Email Landlord') %>
+                    </a>
+                    <a href="tel:<%= landlord.phone %>" class="btn-outline" style="width: 100%; text-align: center;">
+                        <i class="fas fa-phone"></i> <%= __('properties.contact.call', 'Call Landlord') %>
+                    </a>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+</main>
+
+<script>
+    function changeImage(imageUrl, thumbElement) {
+        document.getElementById('mainImage').src = imageUrl;
+        
+        // Handle active state for thumbnails
+        document.querySelectorAll('.gallery-thumbnails .thumb').forEach(thumb => {
+            thumb.classList.remove('active');
+        });
+        thumbElement.classList.add('active');
+    }
+</script>
+
+<%- include('../partials/footer') %>

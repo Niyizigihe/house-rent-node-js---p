@@ -1,0 +1,339 @@
+<%- include('../partials/header', { title: title, activeNav: 'properties' }) %>
+<!-- <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY_HERE&callback=initMap" async defer></script> -->
+
+<style>
+    /* (Styles are identical to add-property.ejs) */
+    .page-section { padding: 60px 0; background-color: var(--bg-gray); }
+    .page-card { max-width: 960px; margin: 0 auto; background: var(--bg-white); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-lg); border: 1px solid var(--border); }
+    .page-header { text-align: center; margin-bottom: 24px; }
+    .page-header h2 { font-size: 24px; font-weight: 700; margin-bottom: 8px; color: var(--text-dark); }
+    .form-section-title { font-size: 18px; font-weight: 600; color: var(--text-dark); margin-top: 24px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .form-group { margin-bottom: 16px; }
+    .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 8px; }
+    .form-input, .form-select, .form-textarea { width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 15px; color: var(--text-dark); background: var(--bg-white); transition: var(--transition); font-family: inherit; }
+    .form-textarea { min-height: 150px; resize: vertical; }
+    .form-input.invalid, .form-textarea.invalid, .form-select.invalid { border-color: #dc2626; }
+    .checkbox-group { display: flex; flex-wrap: wrap; gap: 16px; }
+    .checkbox-label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-dark); cursor: pointer; }
+    .checkbox-input { width: 16px; height: 16px; border: 1px solid var(--border); border-radius: 4px; cursor: pointer; }
+    #image-preview-container, #current-images-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 12px; margin-top: 12px; }
+    .img-preview { position: relative; width: 100%; padding-top: 75%; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border); }
+    .img-preview img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+    .img-preview-label { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; background: var(--bg-light); color: var(--text-gray); font-size: 12px; font-weight: 500; }
+    .img-delete-label { position: absolute; bottom: 4px; left: 4px; display: flex; align-items: center; gap: 4px; background: rgba(255,255,255,0.8); padding: 2px 6px; border-radius: 4px; font-size: 11px; color: #dc2626; font-weight: 500; cursor: pointer; }
+    .add-image-btn { width: 100%; padding: 12px; border: 2px dashed var(--border); border-radius: var(--radius-sm); background: var(--bg-light); color: var(--text-gray); font-weight: 600; cursor: pointer; transition: var(--transition); }
+    .add-image-btn:hover { border-color: var(--primary); color: var(--primary); }
+    #image-inputs-container { display: none; }
+    #map { height: 400px; width: 100%; border-radius: var(--radius-md); border: 1px solid var(--border); margin-bottom: 16px; background-color: var(--bg-gray); }
+    .alert-danger { background-color: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: 16px; font-size: 14px; }
+    .alert-danger ul { list-style: none; padding-left: 0; margin: 0; }
+    @media (max-width: 640px) { .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; } }
+</style>
+
+<main class="page-section">
+    <div class="container">
+        <div class="page-card">
+            <div class="page-header">
+                <h2><%= title %></h2>
+            </div>
+
+            <!-- Flash Messages -->
+            <%- include('../partials/flash-messages') %> <!-- You should create this partial -->
+
+            <form action="/properties/edit/<%= property.id %>" method="POST" enctype="multipart/form-data" id="edit-property-form">
+                <!-- CSRF Token -->
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                <!-- Section 1: Basic Info -->
+                <h3 class="form-section-title"><%= __('properties.section.basic', 'Basic Information') %></h3>
+                <div class="form-group">
+                    <label class="form-label" for="title"><%= __('properties.title', 'Title') %></label>
+                    <input type="text" id="title" name="title" class="form-input" value="<%= oldInput.title || '' %>">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="description"><%= __('properties.description', 'Description') %></label>
+                    <textarea id="description" name="description" class="form-textarea"><%= oldInput.description || '' %></textarea>
+                </div>
+                <div class="form-grid-3">
+                    <div class="form-group">
+                        <label class="form-label" for="property_type"><%= __('properties.type', 'Property Type') %></label>
+                        <select id="property_type" name="property_type" class="form-select">
+                            <option value="single_room" <%= (oldInput.property_type === 'single_room') ? 'selected' : '' %>><%= __('property_types.single_rooms') %></option>
+                            <option value="ghetto" <%= (oldInput.property_type === 'ghetto') ? 'selected' : '' %>><%= __('property_types.ghettos') %></option>
+                            <option value="apartment" <%= (oldInput.property_type === 'apartment') ? 'selected' : '' %>><%= __('property_types.apartments') %></option>
+                            <option value="house" <%= (oldInput.property_type === 'house') ? 'selected' : '' %>><%= __('property_types.houses') %></option>
+                            <option value="commercial" <%= (oldInput.property_type === 'commercial') ? 'selected' : '' %>><%= __('property.badge.commercial') %></option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="price"><%= __('properties.price', 'Price') %></label>
+                        <input type="number" id="price" name="price" class="form-input" value="<%= oldInput.price || '' %>">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="currency"><%= __('properties.currency', 'Currency') %></label>
+                        <select id="currency" name="currency" class="form-select">
+                            <option value="RWF" <%= (oldInput.currency === 'RWF') ? 'selected' : '' %>>RWF</option>
+                            <option value="USD" <%= (oldInput.currency === 'USD') ? 'selected' : '' %>>USD</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="period"><%= __('properties.period', 'Period') %></label>
+                        <select id="period" name="period" class="form-select">
+                            <option value="monthly" <%= (oldInput.period === 'monthly') ? 'selected' : '' %>><%= __('properties.period_list.monthly', 'Monthly') %></option>
+                            <option value="daily" <%= (oldInput.period === 'daily') ? 'selected' : '' %>><%= __('properties.period_list.daily', 'Daily') %></option>
+                            <option value="weekly" <%= (oldInput.period === 'weekly') ? 'selected' : '' %>><%= __('properties.period_list.weekly', 'Weekly') %></option>
+                            <option value="yearly" <%= (oldInput.period === 'yearly') ? 'selected' : '' %>><%= __('properties.period_list.yearly', 'Yearly') %></option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="bedrooms"><%= __('properties.bedrooms', 'Bedrooms') %></label>
+                        <input type="number" id="bedrooms" name="bedrooms" class="form-input" value="<%= oldInput.bedrooms || '' %>">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="bathrooms"><%= __('properties.bathrooms', 'Bathrooms') %></label>
+                        <input type="number" id="bathrooms" name="bathrooms" class="form-input" value="<%= oldInput.bathrooms || '' %>">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="area_sqft"><%= __('properties.area', 'Area (sqft)') %></label>
+                        <input type="number" id="area_sqft" name="area_sqft" class="form-input" value="<%= oldInput.area_sqft || '' %>">
+                    </div>
+                </div>
+
+                <!-- Section 2: Location -->
+                <h3 class="form-section-title"><%= __('properties.section.location', 'Location') %></h3>
+                <div class="form-grid-3">
+                    <div class="form-group">
+                        <label class="form-label" for="location"><%= __('properties.location', 'Location (Main Address)') %></label>
+                        <input type="text" id="location" name="location" class="form-input" value="<%= oldInput.location || '' %>">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="district"><%= __('properties.district', 'District') %></label>
+                        <input type="text" id="district" name="district" class="form-input" value="<%= oldInput.district || '' %>">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="sector"><%= __('properties.sector', 'Sector (Optional)') %></label>
+                        <input type="text" id="sector" name="sector" class="form-input" value="<%= oldInput.sector || '' %>">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="cell"><%= __('properties.cell', 'Cell (Optional)') %></label>
+                        <input type="text" id="cell" name="cell" class="form-input" value="<%= oldInput.cell || '' %>">
+                    </div>
+                </div>
+                <div id="map"></div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="latitude"><%= __('properties.latitude', 'Latitude') %></label>
+                        <input type="text" id="latitude" name="latitude" class="form-input" readonly value="<%= oldInput.latitude || '' %>">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="longitude"><%= __('properties.longitude', 'Longitude') %></label>
+                        <input type="text" id="longitude" name="longitude" class="form-input" readonly value="<%= oldInput.longitude || '' %>">
+                    </div>
+                </div>
+
+                <!-- Section 3: Amenities -->
+                <h3 class="form-section-title"><%= __('properties.section.amenities', 'Amenities') %></h3>
+                <div class="checkbox-group">
+                    <% const amenities = ['is_furnished', 'has_kitchen', 'has_bathroom', 'has_internet', 'has_water', 'has_electricity', 'has_parking', 'has_security']; %>
+                    <% amenities.forEach(amenity => { %>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="<%= amenity %>" value="true" class="checkbox-input" 
+                                <%= (oldInput[amenity] == 'true' || oldInput[amenity] == 1) ? 'checked' : '' %>>
+                            <%= __(`properties.amenities.${amenity.replace('is_', '').replace('has_', '')}`) %>
+                        </label>
+                    <% }); %>
+                </div>
+
+                <!-- Section 4: Proximity -->
+                <h3 class="form-section-title"><%= __('properties.section.proximity', 'Proximity (Optional)') %></h3>
+                <div class="form-grid-2">
+                    <% const proximities = ['proximity_university', 'proximity_school', 'proximity_hospital', 'proximity_market']; %>
+                    <% proximities.forEach(prox => { %>
+                        <div class="form-group">
+                            <label class="form-label" for="<%= prox %>"><%= __(`properties.proximity.${prox.split('_')[1]}`) %></label>
+                            <input type="text" id="<%= prox %>" name="<%= prox %>" class="form-input" value="<%= oldInput[prox] || '' %>">
+                        </div>
+                    <% }); %>
+                </div>
+
+                <!-- Section 5: Images -->
+                <h3 class="form-section-title"><%= __('properties.section.images', 'Property Images') %></h3>
+                
+                <!-- Current Images -->
+                <label class="form-label"><%= __('properties.current_images', 'Current Images') %></label>
+                <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 12px;"><%= __('properties.image_delete_info', 'Check the box to delete an image on save.') %></p>
+                <div id="current-images-container">
+                    <% if (images.length === 0) { %>
+                        <p style="color: var(--text-gray);"><%= __('properties.no_images_current', 'No images have been uploaded for this property.') %></p>
+                    <% } else { %>
+                        <% images.forEach((img, index) => { %>
+                            <div class="img-preview">
+                                <img src="<%= img.image_url %>" alt="Property Image">
+                                <% if (img.is_primary) { %>
+                                    <span class="img-preview-label"><%= __('properties.primary_image', 'Primary') %></span>
+                                <% } %>
+                                <label class="img-delete-label">
+                                    <input type="checkbox" name="images_to_delete" value="<%= img.id %>" class="checkbox-input">
+                                    <%= __('properties.delete', 'Delete') %>
+                                </label>
+                            </div>
+                        <% }); %>
+                    <% } %>
+                </div>
+
+                <!-- New Images -->
+                <label class="form-label" style="margin-top: 24px;"><%= __('properties.add_new_images', 'Add New Images') %></label>
+                <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 12px;"><%= __('properties.image_info', 'Add up to 10 images (Max 5MB each).') %></p>
+                
+                <div id="image-inputs-container">
+                    <!-- File inputs will be added here by JS -->
+                </div>
+
+                <button type="button" class="add-image-btn" id="add-image-btn"><i class="fas fa-plus"></i> <%= __('properties.add_image', 'Add Image') %></button>
+                
+                <div id="image-preview-container">
+                    <!-- New image previews will be added here by JS -->
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 32px; padding-top: 16px; padding-bottom: 16px; font-size: 16px;">
+                    <%= __('properties.save_changes', 'Save Changes') %>
+                </button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<script>
+    // --- Google Map Integration ---
+    let map;
+    let marker;
+    const latInput = document.getElementById('latitude');
+    const lngInput = document.getElementById('longitude');
+    // Set initial location from the pre-filled (oldInput) values
+    const initialLat = parseFloat(latInput.value) || -1.9441;
+    const initialLng = parseFloat(lngInput.value) || 30.0619;
+    const initialPos = { lat: initialLat, lng: initialLng };
+
+    function initMap() {
+        map = new google.maps.Map(document.getElementById('map'), {
+            center: initialPos,
+            zoom: 14
+        });
+        marker = new google.maps.Marker({
+            position: initialPos,
+            map: map,
+            draggable: true
+        });
+        marker.addListener('dragend', () => {
+            const pos = marker.getPosition();
+            latInput.value = pos.lat().toFixed(6);
+            lngInput.value = pos.lng().toFixed(6);
+        });
+        map.addListener('click', (e) => {
+            marker.setPosition(e.latLng);
+            latInput.value = e.latLng.lat().toFixed(6);
+            lngInput.value = e.latLng.lng().toFixed(6);
+        });
+    }
+    
+    if (typeof google === 'undefined' || typeof google.maps === 'undefined') {
+        document.getElementById('map').innerHTML = `<div style="padding: 20px; text-align: center; color: var(--text-gray);"><%= __("properties.map_error", "Could not load map.") %></div>`;
+    }
+
+    // --- Dynamic Image Upload ---
+    document.addEventListener('DOMContentLoaded', () => {
+        const addImageBtn = document.getElementById('add-image-btn');
+        const inputsContainer = document.getElementById('image-inputs-container');
+        const previewContainer = document.getElementById('image-preview-container');
+        const maxImages = 10;
+        
+        // --- THIS IS THE KEY ---
+        // We get the starting count from the EJS variable
+        let currentImageCount = <%= images.length %>;
+
+        // Check limit on page load
+        updateButtonStatus();
+
+        function createFileInput() {
+            if (currentImageCount >= maxImages) return;
+            
+            const inputId = 'image-input-' + Date.now(); // Use timestamp for unique ID
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.name = 'new_images'; // Use a different name for new images
+            input.accept = 'image/*';
+            input.id = inputId;
+            
+            input.addEventListener('change', () => handleFileSelect(input, inputId));
+            inputsContainer.appendChild(input);
+            input.click();
+        }
+
+        function handleFileSelect(input, inputId) {
+            const file = input.files[0];
+            if (!file) {
+                input.remove(); // User cancelled
+                return;
+            }
+
+            // Check limit
+            if (currentImageCount >= maxImages) {
+                input.remove(); // Remove input
+                updateButtonStatus(); // Disable button
+                alert('<%= __("properties.image_limit_reached", "Max 10 images reached") %>');
+                return;
+            }
+
+            currentImageCount++;
+
+            // Create preview
+            const previewWrapper = document.createElement('div');
+            previewWrapper.className = 'img-preview';
+            previewWrapper.setAttribute('data-input-id', inputId);
+
+            const img = document.createElement('img');
+            img.src = URL.createObjectURL(file);
+            img.onload = () => URL.revokeObjectURL(img.src);
+            
+            const label = document.createElement('span');
+            label.className = 'img-preview-label';
+            label.textContent = `<%= __('properties.new_image', 'New') %>`;
+            
+            previewWrapper.appendChild(img);
+            previewWrapper.appendChild(label);
+            previewContainer.appendChild(previewWrapper);
+
+            updateButtonStatus();
+        }
+
+        function updateButtonStatus() {
+            if (currentImageCount >= maxImages) {
+                addImageBtn.disabled = true;
+                addImageBtn.textContent = `<%= __('properties.image_limit_reached', 'Max 10 images reached') %>`;
+            } else {
+                addImageBtn.disabled = false;
+                addImageBtn.textContent = `<i class="fas fa-plus"></i> <%= __('properties.add_image', 'Add Image') %> (${currentImageCount}/${maxImages})`;
+            }
+        }
+        
+        // Handle checking/unchecking delete boxes
+        document.querySelectorAll('input[name="images_to_delete"]').forEach(checkbox => {
+            checkbox.addEventListener('change', (e) => {
+                if (e.target.checked) {
+                    currentImageCount--;
+                } else {
+                    currentImageCount++;
+                }
+                updateButtonStatus();
+            });
+        });
+
+        addImageBtn.addEventListener('click', createFileInput);
+        updateButtonStatus(); // Initial text
+    });
+</script>
+
+<%- include('../partials/footer') %>

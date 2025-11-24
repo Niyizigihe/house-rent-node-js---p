@@ -1,0 +1,63 @@
+ <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3><%= __('app.name') %></h3>
+                    <p><%= __('footer.description') %></p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4><%= __('footer.quick_links') %></h4>
+                    <ul class="footer-links">
+                        <li><a href="/"><%= __('navigation.home') %></a></li>
+                        <li><a href="/properties"><%= __('navigation.properties') %></a></li>
+                        <li><a href="/about"><%= __('navigation.about') %></a></li>
+                        <li><a href="/contact"><%= __('navigation.contact') %></a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4><%= __('footer.properties') %></h4>
+                    <ul class="footer-links">
+                        <li><a href="/properties?type=ghetto"><%= __('property_types.ghettos') %></a></li>
+                        <li><a href="/properties?type=single_room"><%= __('property_types.single_rooms') %></a></li>
+                        <li><a href="/properties?type=apartment"><%= __('property_types.apartments') %></a></li>
+                        <li><a href="/properties?type=house"><%= __('property_types.houses') %></a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4><%= __('footer.contact_info') %></h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Kigali, Rwanda</li>
+                        <li><i class="fas fa-phone"></i> +250 788 123 456</li>
+                        <li><i class="fas fa-envelope"></i> info@rwandahouserent.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <%= new Date().getFullYear() %> <%= __('app.name') %>. <%= __('footer.rights_reserved') %></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="/js/main.js"></script>
+</body>
+</html>

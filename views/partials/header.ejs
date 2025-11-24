@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="<%= currentLocale %>">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="<%= __('app.slogan') %> - <%= __('app.name') %>">
+    <meta name="keywords" content="Rwanda, house rent, property, apartment, ghetto, single room">
+    <meta name="author" content="Rwanda House Rent">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="<%= title %> - <%= __('app.name') %>">
+    <meta property="og:description" content="<%= __('app.slogan') %>">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="<%= title %> - <%= __('app.name') %>">
+    
+    <title><%= title %> - <%= __('app.name') %></title>
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <!-- CSRF Token -->
+    <meta name="csrf-token" content="<%= (typeof csrfToken !== 'undefined' ? csrfToken : '') %>">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-wrapper">
+                <a href="/" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <span><%= __('app.name') %></span>
+                </a>
+
+                <nav class="desktop-nav">
+                    <a href="/" class="<%= (typeof activeNav !== 'undefined' && activeNav === 'home') ? 'active' : '' %>"><%= __('navigation.home') %></a>
+                    <a href="/properties" class="<%= (typeof activeNav !== 'undefined' && activeNav === 'properties') ? 'active' : '' %>"><%= __('navigation.properties') %></a>
+                    
+                    <!-- --- NEW ADMIN LINK --- -->
+                    <% if (typeof user !== 'undefined' && user && user.user_type === 'admin') { %>
+                        <a href="/admin/dashboard" class="<%= (typeof activeNav !== 'undefined' && activeNav === 'admin') ? 'active' : '' %>"><%= __('navigation.admin_panel', 'Admin Panel') %></a>
+                    <% } %>
+
+                    <a href="/about" class="<%= (typeof activeNav !== 'undefined' && activeNav === 'about') ? 'active' : '' %>"><%= __('navigation.about') %></a>
+                    <a href="/contact" class="<%= (typeof activeNav !== 'undefined' && activeNav === 'contact') ? 'active' : '' %>"><%= __('navigation.contact') %></a>
+                </nav>
+
+                <div class="header-actions">
+                    <div class="lang-dropdown">
+                        <button class="lang-btn" id="langBtn"> <!-- ID from previous fix -->
+                            <i class="fas fa-globe"></i>
+                            <span><%= currentLocale.toUpperCase() %></span>
+                            <i class="fas fa-chevron-down" style="font-size: 10px;"></i>
+                        </button>
+                        <div class="lang-menu" id="langMenu">
+                            <% availableLocales.forEach(locale => { %>
+                                <a href="/language/<%= locale %>" class="lang-option <%= currentLocale === locale ? 'active' : '' %>">
+                                    <%= languageNames[locale] %>
+                                </a>
+                            <% }); %>
+                        </div>
+                    </div>
+                    
+                    <% if (typeof user !== 'undefined' && user) { %>
+                        <div class="user-dropdown">
+                            <button class="user-btn" id="userBtn"> <!-- ID from previous fix -->
+                                <i class="fas fa-user-circle"></i>
+                                <span><%= user.first_name %></span>
+                                <i class="fas fa-chevron-down" style="font-size: 10px;"></i>
+                            </button>
+                            <div class="user-menu" id="userMenu">
+                                <a href="/profile" class="user-menu-item">
+                                    <i class="fas fa-user"></i> <%= __('navigation.profile') %>
+                                </a>
+                                
+                                <!-- --- UPDATED LANDLORD LINK --- -->
+                                <% if (user.user_type === 'landlord' && user.verification_status === 'verified') { %>
+                                    <a href="/properties/my-properties" class="user-menu-item">
+                                        <i class="fas fa-building"></i> <%= __('navigation.my_properties') %>
+                                    </a>
+                                <% } %>
+                                
+                                <a href="/favorites" class="user-menu-item">
+                                    <i class="fas fa-heart"></i> <%= __('navigation.favorites') %>
+                                </a>
+                                <div class="divider"></div>
+                                <a href="/auth/logout" class="user-menu-item">
+                                    <i class="fas fa-sign-out-alt"></i> <%= __('navigation.logout') %>
+                                </a>
+                            </div>
+                        </div>
+                    <% } else { %>
+                        <a href="/auth/login" class="btn-outline"><%= __('navigation.login') %></a>
+                        <a href="/auth/register" class="btn-primary"><%= __('navigation.signup') %></a>
+                    <% } %>
+                    
+                    <button class="mobile-menu-btn" id="mobileMenuBtn"> <!-- ID from previous fix -->
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+             <a href="/" class="mobile-menu-item"><%= __('navigation.home') %></a>
+            <a href="/properties" class="mobile-menu-item"><%= __('navigation.properties') %></a>
+            
+            <!-- --- NEW ADMIN LINK (Mobile) --- -->
+            <% if (typeof user !== 'undefined' && user && user.user_type === 'admin') { %>
+                <a href="/admin/dashboard" class="mobile-menu-item"><%= __('navigation.admin_panel', 'Admin Panel') %></a>
+            <% } %>
+
+            <a href="/about" class="mobile-menu-item"><%= __('navigation.about') %></a>
+            <a href="/contact" class="mobile-menu-item"><%= __('navigation.contact') %></a>
+            <div class="mobile-menu-divider"></div>
+            <% if (typeof user !== 'undefined' && user) { %>
+                <a href="/profile" class="mobile-menu-item"><%= __('navigation.profile') %></a>
+                
+                <!-- --- UPDATED LANDLORD LINK (Mobile) --- -->
+                <% if (user.user_type === 'landlord' && user.verification_status === 'verified') { %>
+                    <a href="/properties/my-properties" class="mobile-menu-item"><%= __('navigation.my_properties') %></a>
+                <% } %>
+                
+                <a href="/favorites" class="mobile-menu-item"><%= __('navigation.favorites') %></a>
+                <a href="/auth/logout" class="mobile-menu-item"><%= __('navigation.logout') %></a>
+            <% } else { %>
+                <a href="/auth/login" class="mobile-menu-item"><%= __('navigation.login') %></a>
+                <a href="/auth/register" class="mobile-menu-item"><%= __('navigation.signup') %></a>
+            <% } %>
+        </div>
+    </header>

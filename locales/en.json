@@ -1,0 +1,291 @@
+{
+  "app": {
+    "name": "Rwanda House Rent",
+    "slogan": "Find Your Dream Home in Rwanda"
+  },
+  "navigation": {
+    "home": "Home",
+    "properties": "Properties",
+    "about": "About",
+    "contact": "Contact",
+    "login": "Log in",
+    "signup": "Sign up",
+    "logout": "Logout",
+    "profile": "Profile",
+    "my_properties": "My Properties",
+    "favorites": "Favorites",
+    "ghettos": "Ghettos",
+    "single_rooms": "Single Rooms",
+    "apartments": "Apartments",
+    "houses": "Houses",
+    "admin_panel": "Admin Panel"
+  },
+  "hero": {
+    "trusted": "Trusted by thousands of renters in Rwanda",
+    "subtitle": "Discover verified properties from trusted landlords across all major cities. Your perfect home is just a search away.",
+    "search_placeholder": "Enter city or district",
+    "property_type": "Property Type",
+    "any_type": "All Types",
+    "min_price": "Min Price",
+    "bedrooms": "Bedrooms",
+    "any": "Any",
+    "search_properties": "Search"
+  },
+  "search": {
+    "rent": "Rent",
+    "buy": "Buy",
+    "commercial": "Commercial"
+  },
+  "property_types": {
+    "title": "Browse by Property Type",
+    "subtitle": "Find the perfect property that matches your needs",
+    "ghettos": "Ghettos",
+    "single_rooms": "Single Rooms",
+    "apartments": "Apartments",
+    "houses": "Houses",
+    "available": "available"
+  },
+  "featured": {
+    "title": "Featured Properties",
+    "subtitle": "Handpicked properties just for you"
+  },
+  "property": {
+    "badge": {
+      "single_room": "Single Room",
+      "ghetto": "Ghetto",
+      "apartment": "Apartment",
+      "house": "House",
+      "commercial": "Commercial"
+    },
+    "studio": "Studio",
+    "view_details": "View Details"
+  },
+  "properties": {
+    "add_new": "Add New Property",
+    "add_title": "Add New Property",
+    "image": "Image",
+    "title": "Title",
+    "price": "Price",
+    "status": "Status",
+    "actions": "Actions",
+    "edit": "Edit",
+    "no_properties_landlord": "You haven't listed any properties yet.",
+    "add_success": "Property listed successfully! It is now pending admin approval.",
+    "add_image": "Add Image",
+    "image_info": "Add up to 10 images (Max 5MB each). The first image will be the primary one.",
+    "image_limit_reached": "Max 10 images reached",
+    "primary_image": "Primary",
+    "map_error": "Could not load map. Please check your API key or internet connection.",
+    "submit_property": "Submit Property for Review",
+    "type": "Property Type",
+    "currency": "Currency",
+    "period": "Period",
+    "bedrooms": "Bedrooms",
+    "bathrooms": "Bathrooms",
+    "area": "Area (sqft)",
+    "location": "Location (Main Address)",
+    "district": "District",
+    "sector": "Sector (Optional)",
+    "cell": "Cell (Optional)",
+    "map_info": "Optional: Click the map to set a precise pin, or drag the marker.",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "description": "Description",
+    "browse_all": "Browse all available properties",
+    "details_placeholder": "Property details for ID",
+    "edit_title": "Edit Property",
+    "edit_success": "Property updated successfully.",
+    "status_update_success": "Property status updated.",
+    "delete_success": "Property deleted successfully.",
+    "delete_error": "Failed to delete property.",
+    "error.not_found_or_auth": "Property not found or you are not authorized.",
+    "error.image_limit_exceeded": "Image limit (10) exceeded. Please remove some images before adding new ones.",
+    "change_status": "Status",
+    "delete": "Delete",
+    "save_changes": "Save Changes",
+    "current_images": "Current Images",
+    "image_delete_info": "Check the box to delete an image on save.",
+    "no_images_current": "No images have been uploaded for this property.",
+    "add_new_images": "Add New Images",
+    "new_image": "New",
+    "modal_status.title": "Change Property Status",
+    "modal_status.desc": "Update the availability of your property. (Note: Admin-pending properties cannot be changed.)",
+    "modal_delete.title": "Delete Property",
+    "modal_delete.desc1": "Are you sure you want to delete this property?",
+    "modal_delete.desc2": "This action is permanent and cannot be undone.",
+    "modal.cancel": "Cancel",
+    "modal.update": "Update",
+    "key_details": "Key Details",
+    "bedrooms_count": "Bedrooms",
+    "bathrooms_count": "Bathrooms",
+    "landlord": "Landlord",
+    "contact.email": "Email Landlord",
+    "contact.call": "Call Landlord",
+    "error.not_found_public": "Property not found or is no longer available.",
+    "todo": "This page is a placeholder. You still need to fetch the full property details (images, description, amenities, etc.) from the database in your routes/properties.js file and pass them to this view.",
+    "section": {
+      "basic": "Basic Information",
+      "location": "Location",
+      "amenities": "Amenities",
+      "proximity": "Proximity (Optional)",
+      "images": "Property Images"
+    },
+    "placeholder": {
+      "title": "e.g., Cozy 2-Bedroom Apartment in Kacyiru",
+      "description": "Describe your property in detail. Mention key features, rules, and nearby places.",
+      "location": "e.g., Kacyiru, KG 123 St"
+    },
+    "period_list": {
+      "monthly": "Monthly",
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "yearly": "Yearly"
+    },
+    "amenities": {
+      "furnished": "Furnished",
+      "kitchen": "Kitchen",
+      "bathroom": "Bathroom",
+      "internet": "Internet",
+      "water": "Water",
+      "electricity": "Electricity",
+      "parking": "Parking",
+      "security": "Security"
+    },
+    "proximity": {
+      "university": "Nearby University",
+      "school": "Nearby School",
+      "hospital": "Nearby Hospital",
+      "market": "Nearby Market"
+    },
+    "status_list": {
+      "pending": "Pending",
+      "active": "Active",
+      "rented": "Rented",
+      "inactive": "Inactive"
+    },
+    "error": {
+      "file_size": "Image is too large. Maximum 5MB allowed.",
+      "title_required": "Title is required",
+      "title_length": "Title must be between 10 and 255 characters",
+      "desc_required": "Description is required",
+      "desc_length": "Description must be at least 50 characters",
+      "type_invalid": "Please select a valid property type",
+      "price_invalid": "Please enter a valid price (must be greater than 0)",
+      "currency_invalid": "Please select a valid currency",
+      "period_invalid": "Please select a valid payment period",
+      "location_required": "Location (Main Address) is required",
+      "district_required": "District is required",
+      "image_required": "You must upload at least one image"
+    }
+  },
+  "features": {
+    "title": "Why Choose Us",
+    "subtitle": "Experience the best property rental platform in Rwanda",
+    "verified": {
+      "title": "100% Verified",
+      "description": "Every property is thoroughly verified to ensure quality and authenticity for your peace of mind."
+    },
+    "instant": {
+      "title": "Instant Booking",
+      "description": "Find and book your perfect home in minutes with our streamlined booking process."
+    },
+    "support": {
+      "title": "24/7 Support",
+      "description": "Our dedicated support team is always available to assist you with any questions or concerns."
+    }
+  },
+  "stats": {
+    "properties_listed": "Properties Listed",
+    "cities_covered": "Cities Covered",
+    "verified_landlords": "Verified Landlords"
+  },
+  "cta": {
+    "title": "Ready to Find Your Perfect Home?",
+    "subtitle": "Join thousands of satisfied renters who found their dream home through our platform",
+    "browse": "Browse Properties",
+    "register": "Create Account"
+  },
+  "footer": {
+    "description": "Your trusted partner in finding the perfect home in Rwanda. We connect renters with verified properties across all major cities.",
+    "quick_links": "Quick Links",
+    "properties": "Property Types",
+    "contact_info": "Contact Info",
+    "rights_reserved": "All rights reserved"
+  },
+  "common": {
+    "no_properties": "No Properties Found",
+    "check_back": "Check back later for new listings",
+    "server_error": "Server Error",
+    "server_error_message": "An unexpected error occurred. Please try again later."
+  },
+  "auth": {
+    "register": "Sign Up",
+    "login": "Log In",
+    "login_subtitle": "Welcome back! Log in to your account.",
+    "register_subtitle": "Create your account to get started.",
+    "email": "Email Address",
+    "password": "Password",
+    "no_account": "Don't have an account?",
+    "signup_now": "Sign up now",
+    "already_account": "Already have an account?",
+    "login_now": "Log in now",
+    "first_name": "First Name",
+    "last_name": "Last Name",
+    "phone": "Phone",
+    "i_am_a": "I am a...",
+    "tenant": "Tenant (Looking for a home)",
+    "landlord": "Landlord (Renting out a home)",
+    "confirm_password": "Confirm Password",
+    "register_success": "Registration successful! Please log in.",
+    "register_error": "An error occurred during registration. Please try again.",
+    "login_error": "An error occurred. Please try again.",
+    "invalid_credentials": "Invalid email or password.",
+    "first_name_required": "First name is required",
+    "first_name_length": "First name must be 2-100 characters",
+    "last_name_required": "Last name is required",
+    "last_name_length": "Last name must be 2-100 characters",
+    "email_invalid": "Please enter a valid email address",
+    "email_in_use": "This email address is already in use",
+    "phone_invalid": "A valid Rwandan phone number is required (e.g., +2507... or 07...)",
+    "password_length": "Password must be at least 8 characters long",
+    "password_complexity": "Password must contain at least one uppercase letter, one lowercase letter, and one number",
+    "password_mismatch": "Passwords do not match",
+    "user_type_invalid": "Please select a valid user type",
+    "password_required": "Password is required",
+    "please_log_in": "Please log in to view this page.",
+    "not_authorized": "You are not authorized to view this page.",
+    "pending": {
+      "title": "Account Verification Pending",
+      "title_suspended": "Account Suspended",
+      "status_pending": "Pending",
+      "status_suspended": "Suspended",
+      "message": "Your landlord account is currently under review by our team. We will notify you by email once the verification is complete. This usually takes 1-2 business days.",
+      "message_suspended": "Your landlord account has been suspended. Please review the message from our admin team below.",
+      "admin_message": "Message from Admin:"
+    }
+  },
+  "admin": {
+    "dashboard_title": "Admin Dashboard",
+    "landlord_requests": "Landlord Verification",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "status": "Status",
+    "action": "Action",
+    "view": "View",
+    "pending": "Pending",
+    "verified": "Verified",
+    "suspended": "Suspended",
+    "no_landlords": "No landlords found.",
+    "user_details": "Landlord Details",
+    "current_message": "Current Message",
+    "update_status": "Update Status",
+    "reason_for_suspension": "Reason (if suspending)",
+    "reason_placeholder": "Enter reason for suspension...",
+    "submit_update": "Submit Update",
+    "user_not_found": "Landlord not found.",
+    "invalid_status": "Invalid status selected.",
+    "update_success_msg": "Landlord status updated successfully.",
+    "update_error_msg": "Failed to update landlord status."
+  }
+}

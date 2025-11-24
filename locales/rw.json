@@ -1,0 +1,284 @@
+{
+  "app": {
+    "name": "Rwanda House Rent",
+    "slogan": "Shakisha Inzu yawe y'Urunzozi mu Rwanda"
+  },
+  "navigation": {
+    "home": "Ahabanza",
+    "properties": "Imitungo",
+    "about": "Abo Turi Bo",
+    "contact": "Twandikire",
+    "login": "Injira",
+    "signup": "Iyandikishe",
+    "logout": "Sohoka",
+    "profile": "Umwirondoro",
+    "my_properties": "Imitungo Yanjye",
+    "favorites": "Ibyo Nkunda",
+    "ghettos": "Ghetto",
+    "single_rooms": "Ibyumba Bimwe",
+    "apartments": "Apartema",
+    "houses": "Amazu",
+    "admin_panel": "Ibiro by'Admin"
+  },
+  "hero": {
+    "trusted": "Bizerwa n'ibihumbi by'abakodesha mu Rwanda",
+    "subtitle": "Vumbura imitungo yagenzuwe itangwa n'abanyirayo bizewe mu migi yose. Inzu yawe nziza iri hafi.",
+    "search_placeholder": "Andika umujyi cyangwa akarere",
+    "property_type": "Ubwoko bw'Imitungo",
+    "any_type": "Ubwoko Bwose",
+    "min_price": "Igiciro gitoya",
+    "bedrooms": "Ibyumba",
+    "any": "Byose",
+    "search_properties": "Shakisha"
+  },
+  "search": {
+    "rent": "Gukodesha",
+    "buy": "Kugura",
+    "commercial": "Ubucuruzi"
+  },
+  "property_types": {
+    "title": "Shakisha ukurikije Ubwoko bw'Imitungo",
+    "subtitle": "Bona umutungo uhuye n'ibyo ukeneye",
+    "ghettos": "Ghetto",
+    "single_rooms": "Ibyumba Bimwe",
+    "apartments": "Apartema",
+    "houses": "Amazu",
+    "available": "bihari"
+  },
+  "featured": {
+    "title": "Imitungo Yatoranijwe",
+    "subtitle": "Twaguhitiyemo imitungo myiza"
+  },
+  "property": {
+    "badge": {
+      "single_room": "Icyumba Kimwe",
+      "ghetto": "Ghetto",
+      "apartment": "Apartema",
+      "house": "Inzu",
+      "commercial": "Ubucuruzi"
+    },
+    "studio": "Studio",
+    "view_details": "Reba Ibisobanuro"
+  },
+  "properties": {
+    "add_new": "Ongeraho Umutungo",
+    "add_title": "Ongeraho Umutungo Mushya",
+    "image": "Ifoto",
+    "title": "Umutwe",
+    "price": "Igiciro",
+    "status": "Uko bihagaze",
+    "actions": "Ibikorwa",
+    "edit": "Hindura",
+    "no_properties_landlord": "Nta mutungo urashyiraho.",
+    "add_success": "Umutungo wongeyeho neza! Utegereje kwemezwa na admin.",
+    "add_image": "Ongeraho Ifoto",
+    "image_info": "Ongeraho amafoto 10 (Max 5MB). Iya mbere niyo ifoto nkuru.",
+    "image_limit_reached": "Amafoto 10 yuzuye",
+    "primary_image": "Nkuru",
+    "map_error": "Ikarita ntiyashoboye gupakira. Reba API key yawe.",
+    "submit_property": "Emeza Umutungo Ugenzurwe",
+    "type": "Ubwoko bw'Umutungo",
+    "currency": "Ifaranga",
+    "period": "Igihe",
+    "bedrooms": "Ibyumba",
+    "bathrooms": "Ubwiherero",
+    "area": "Ubuso (sqft)",
+    "location": "Aho biherereye (Aderesi)",
+    "district": "Akarere",
+    "sector": "Umurenge (Si ngombwa)",
+    "cell": "Akagari (Si ngombwa)",
+    "map_info": "Si ngombwa: Kanda ku ikarita ushyireho akamenyetso, cyangwa ukakurure.",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "description": "Ibisobanuro",
+    "browse_all": "Reba imitungo yose iboneka",
+    "details_placeholder": "Amakuru y'umutungo ID",
+    "edit_title": "Hindura Umutungo",
+    "edit_success": "Umutungo wahinduwe neza.",
+    "status_update_success": "Uko umutungo uhagaze kwahinduwe.",
+    "delete_success": "Umutungo wasibwe neza.",
+    "delete_error": "Gusiba umutungo ntibikunze.",
+    "error.not_found_or_auth": "Umutungo ntabonetse cyangwa ntabwo wemerewe.",
+    "error.image_limit_exceeded": "Umubare w'amafoto (10) wagezeho. Siba amwe mbere yo kongeramo.",
+    "change_status": "Hindura Uko bihagaze",
+    "delete": "Siba",
+    "save_changes": "Bika Impinduka",
+    "current_images": "Amafoto Ariho",
+    "image_delete_info": "Kanda agasanduku kugirango usibe ifoto mu gihe ubika.",
+    "no_images_current": "Nta mafoto arashyirwa kuri uyu mutungo.",
+    "add_new_images": "Ongeraho Amafoto Mashya",
+    "new_image": "Gishya",
+    "modal_status.title": "Hindura Uko Umutungo Uhagaze",
+    "modal_status.desc": "Hindura uko umutungo wawe uboneka. (Icyitonderwa: Imitungo itegereje kwemezwa na admin ntishobora guhindurwa.)",
+    "modal_delete.title": "Siba Umutungo",
+    "modal_delete.desc1": "Uzi neza ko ushaka gusiba uyu mutungo?",
+    "modal_delete.desc2": "Iki gikorwa ntigishobora gusubizwa inyuma.",
+    "modal.cancel": "Reka",
+    "modal.update": "Hindura",
+    "todo": "Iyi paji irategereje. Uracyafite gukurayo amakuru yuzuye (amafoto, ibisobanuro, ibyangombwa, nibindi) mu bubiko bwawe muri routes/properties.js ukayohereza hano.",
+    "section": {
+      "basic": "Amakuru y'Ibanze",
+      "location": "Aho biherereye",
+      "amenities": "Ibyangombwa",
+      "proximity": "Ahegereye (Si ngombwa)",
+      "images": "Amafoto y'Umutungo"
+    },
+    "placeholder": {
+      "title": "urug: Apartema y'ibyumba 2 Kacyiru",
+      "description": "Sobanura umutungo wawe. Vuga iby'ingenzi, amategeko, n'ahandi hegereye.",
+      "location": "urug: Kacyiru, KG 123 St"
+    },
+    "period_list": {
+      "monthly": "Ukwezi",
+      "daily": "Umunsi",
+      "weekly": "Icyumweru",
+      "yearly": "Umwaka"
+    },
+    "amenities": {
+      "furnished": "Ifite ibikoresho",
+      "kitchen": "Igikoni",
+      "bathroom": "Ubwiherero",
+      "internet": "Internet",
+      "water": "Amazi",
+      "electricity": "Amashanyarazi",
+      "parking": "Parking",
+      "security": "Umutekano"
+    },
+    "proximity": {
+      "university": "Kaminuza yegereye",
+      "school": "Ishuri ryegereye",
+      "hospital": "Ibitaro byegereye",
+      "market": "Isoko ryegereye"
+    },
+    "status_list": {
+      "pending": "Bitegereje",
+      "active": "Birakora",
+      "rented": "Byafashwe",
+      "inactive": "Ntibikora"
+    },
+    "error": {
+      "file_size": "Ifoto ni nini cyane. Ntirenze 5MB.",
+      "title_required": "Umutwe urakenewe",
+      "title_length": "Umutwe ugomba kuba 10-255 inyuguti",
+      "desc_required": "Ibisobanuro birakenewe",
+      "desc_length": "Ibisobanuro bigomba kuba nibura inyuguti 50",
+      "type_invalid": "Hitamo ubwoko bw'umutungo nyabwo",
+      "price_invalid": "Shyiramo igiciro nyacyo (> 0)",
+      "currency_invalid": "Hitamo ifaranga nyaryo",
+      "period_invalid": "Hitamo igihe cyo kwishyura nyacyo",
+      "location_required": "Aderesi irakenewe",
+      "district_required": "Akarere karakenewe",
+      "image_required": "Ugomba gushyiraho nibura ifoto imwe"
+    }
+  },
+  "features": {
+    "title": "Kuki Waduhitamo",
+    "subtitle": "Bona serivisi nziza yo kureba amazu akodeshwa mu Rwanda",
+    "verified": {
+      "title": "100% Byagenzuwe",
+      "description": "Buri mutungo uragenzurwa neza kugira ngo twemeze ubuziranenge n'ukuri, ku bwawe."
+    },
+    "instant": {
+      "title": "Fata Ako Kanya",
+      "description": "Shakisha kandi ufate inzu yawe mu minota mike ukoresheje uburyo bwacu bworoshye."
+    },
+    "support": {
+      "title": "Ubufasha 24/7",
+      "description": "Itsinda ryacu ry'abafasha rihora riteguye kugufasha mu bibazo byose."
+    }
+  },
+  "stats": {
+    "properties_listed": "Imitungo Itangazwa",
+    "cities_covered": "Imijyi dukoreramo",
+    "verified_landlords": "Abanyir'imitungo Bemewe"
+  },
+  "cta": {
+    "title": "Witeguye Kubona Inzu Wifuza?",
+    "subtitle": "Iyunge n'ibihumbi by'abakodesha bishimye babonye inzu zabo binyuze kuri uru rubuga.",
+    "browse": "Reba Imitungo",
+    "register": "Fungura Konti"
+  },
+  "footer": {
+    "description": "Umufatanyabikorwa wawe wizewe mu kubona inzu ikubereye mu Rwanda. Duhuza abakodesha n'imitungo yagenzuwe mu migi yose.",
+    "quick_links": "Aho Unyura Vuba",
+    "properties": "Ubwoko bw'Imitungo",
+    "contact_info": "Aho Wadusanga",
+    "rights_reserved": "Uburenganzira bwose burarinzwe"
+  },
+  "common": {
+    "no_properties": "Nta Mitungo Ibonetse",
+    "check_back": "Garuka nyuma urebe amatangazo mashya.",
+    "server_error": "Ikibazo cya Seriveri",
+    "server_error_message": "Habaye ikibazo kitateganijwe. Wongere ugerageze nyuma."
+  },
+  "auth": {
+    "register": "Iyandikishe",
+    "login": "Injira",
+    "login_subtitle": "Ikaze nanone! Injira muri konti yawe.",
+    "register_subtitle": "Fungura konti yawe kugira ngo utangire.",
+    "email": "Imeyili",
+    "password": "Ijambobanga",
+    "no_account": "Nta konti ufite?",
+    "signup_now": "Iyandikishe nonaha",
+    "already_account": "Usanganywe konti?",
+    "login_now": "Injira nonaha",
+    "first_name": "Izina rya mbere",
+    "last_name": "Izina rya nyuma",
+    "phone": "Telefoni",
+    "i_am_a": "Ndi...",
+    "tenant": "Umukodesha (Nshaka inzu)",
+    "landlord": "Nyir'inzu (Ntanga inzu)",
+    "confirm_password": "Emeza Ijambobanga",
+    "register_success": "Wiyandikishije neza! Basi injira.",
+    "register_error": "Habaye ikibazo mu kwiyandikisha. Wongere ugerageze.",
+    "login_error": "Habaye ikibazo. Wongere ugerageze.",
+    "invalid_credentials": "Imeyili cyangwa ijambobanga si byo.",
+    "first_name_required": "Izina rya mbere rirakenewe",
+    "first_name_length": "Izina rya mbere rigomba kuba hagati y'inyuguti 2 n'100",
+    "last_name_required": "Izina rya nyuma rirakenewe",
+    "last_name_length": "Izina rya nyuma rigomba kuba hagati y'inyuguti 2 n'100",
+    "email_invalid": "Shyiramo imeyili nyayo",
+    "email_in_use": "Iyi meyili isanzwe ikoreshwa",
+    "phone_invalid": "Numero ya telefoni yo mu Rwanda nyayo irakenewe (urug: +2507... cyangwa 07...)",
+    "password_length": "Ijambobanga rigomba kugira nibura inyuguti 8",
+    "password_complexity": "Ijambobanga rigomba kugira inyuguti nkuru, into n'umubare",
+    "password_mismatch": "Amajambobanga ntahuye",
+    "user_type_invalid": "Hitamo ubwoko bwa konti nyabwo",
+    "password_required": "Ijambobanga rirakenewe",
+    "please_log_in": "Banza winjire kugirango urebe iyi paji.",
+    "not_authorized": "Ntabwo wemerewe kureba iyi paji.",
+    "pending": {
+      "title": "Konti Itegereje Kwemezwa",
+      "title_suspended": "Konti Yahagaritswe",
+      "status_pending": "Bitegereje",
+      "status_suspended": "Byahagaritswe",
+      "message": "Konti yawe ya nyir'inzu iri kugenzurwa n'itsinda ryacu. Tuzakumenyesha kuri imeyili yawe bigitungana. Ubusanzwe bifata iminsi 1-2 y'akazi.",
+      "message_suspended": "Konti yawe ya nyir'inzu yahagaritswe. SOMA ubutumwa bwa admin hano hepfo.",
+      "admin_message": "Ubutumwa bwa Admin:"
+    }
+  },
+  "admin": {
+    "dashboard_title": "Imbonerahamwe ya Admin",
+    "landlord_requests": "Kugenzura ba Nyir'inzu",
+    "name": "Izina",
+    "email": "Imeyili",
+    "phone": "Telefoni",
+    "status": "Uko bihagaze",
+    "action": "Igikorwa",
+    "view": "Reba",
+    "pending": "Bitegereje",
+    "verified": "Byemejwe",
+    "suspended": "Byahagaritswe",
+    "no_landlords": "Nta ba nyir'inzu babonetse.",
+    "user_details": "Amakuru ya Nyir'inzu",
+    "current_message": "Ubutumwa buriho",
+    "update_status": "Hindura Uko bihagaze",
+    "reason_for_suspension": "Impamvu (niba uhagaritse)",
+    "reason_placeholder": "Andika impamvu yo guhagarika...",
+    "submit_update": "Emeza impinduka",
+    "user_not_found": "Nyir'inzu ntabonetse.",
+    "invalid_status": "Hitamo nabi uko bihagaze.",
+    "update_success_msg": "Uko konti ihagaze byahinduwe neza.",
+    "update_error_msg": "Kuguhindura uko konti ihagaze ntibikunze."
+  }
+}

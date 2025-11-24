@@ -1,0 +1,137 @@
+<%- include('../partials/header', { title: __('auth.login'), activeNav: '' }) %>
+
+<!-- Page-specific styles for the auth container -->
+<style>
+    .auth-section {
+        padding: 60px 0;
+        background-color: var(--bg-gray);
+        min-height: calc(100vh - 144px); /* Full height minus header/footer */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .auth-card {
+        max-width: 480px;
+        margin: 0 auto;
+        background: var(--bg-white);
+        border-radius: var(--radius-lg);
+        padding: 32px;
+        box-shadow: var(--shadow-lg);
+        border: 1px solid var(--border);
+    }
+    .auth-header {
+        text-align: center;
+        margin-bottom: 24px;
+    }
+    .auth-header h2 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: var(--text-dark);
+    }
+    .auth-header p {
+        color: var(--text-gray);
+    }
+    .auth-footer {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+        color: var(--text-gray);
+    }
+    .auth-footer a {
+        color: var(--primary);
+        font-weight: 500;
+        text-decoration: none;
+    }
+    .auth-footer a:hover {
+        text-decoration: underline;
+    }
+    .alert-danger {
+        background-color: #fef2f2;
+        color: #dc2626;
+        border: 1px solid #fecaca;
+        padding: 12px 16px;
+        border-radius: var(--radius-sm);
+        margin-bottom: 16px;
+        font-size: 14px;
+    }
+    .alert-danger ul {
+        list-style-type: none;
+        padding-left: 0;
+        margin: 0;
+    }
+    .alert-success {
+        background-color: #f0fdf4;
+        color: #16a34a;
+        border: 1px solid #bbf7d0;
+        padding: 12px 16px;
+        border-radius: var(--radius-sm);
+        margin-bottom: 16px;
+        font-size: 14px;
+    }
+    .form-input.invalid {
+        border-color: #dc2626;
+    }
+</style>
+
+<main class="auth-section">
+    <div class="container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2><%= __('auth.login') %></h2>
+                <p><%= __('auth.login_subtitle', 'Welcome back! Log in to your account.') %></p>
+            </div>
+
+            <!-- Flash Messages -->
+            <% if (typeof error_msg !== 'undefined' && error_msg && error_msg.length > 0) { %>
+                <div class="alert-danger"><%= error_msg %></div>
+            <% } %>
+            <% if (typeof success_msg !== 'undefined' && success_msg && success_msg.length > 0) { %>
+                <div class="alert-success"><%= success_msg %></div>
+            <% } %>
+            <% if (typeof errors !== 'undefined' && errors && errors.length > 0) { %>
+                <div class="alert-danger">
+                    <ul>
+                        <% errors.forEach(function(error) { %>
+                            <li><%= error.msg %></li>
+                        <% }); %>
+                    </ul>
+                </div>
+            <% } %>
+
+            <form action="/auth/login" method="POST">
+                <!-- CSRF Token (from app.js middleware) -->
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                <div class="form-group">
+                    <label class="form-label" for="email"><%= __('auth.email', 'Email Address') %></label>
+                    <input type="email" id="email" name="email" 
+                           class="form-input <%= (typeof errors !== 'undefined' && errors && errors.find(e => e.path === 'email')) ? 'invalid' : '' %>" 
+                           placeholder="name@company.com" 
+                           value="<%= (typeof oldInput !== 'undefined') ? oldInput.email : '' %>"
+                           required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="password"><%= __('auth.password', 'Password') %></label>
+                    <input type="password" id="password" name="password" 
+                           class="form-input <%= (typeof errors !== 'undefined' && errors && errors.find(e => e.path === 'password')) ? 'invalid' : '' %>" 
+                           placeholder="••••••••" required>
+                </div>
+                
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 16px;">
+                    <%= __('auth.login') %>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>
+                    <%= __("auth.no_account", "Don't have an account?") %> 
+                    <a href="/auth/register"><%= __("auth.signup_now", "Sign up now") %></a>
+                </p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>

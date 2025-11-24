@@ -1,0 +1,238 @@
+rwanda-house-rent/
+
+├── config/
+
+│   ├── database.js
+
+ |     ├── i18n.js
+
+│   └── session.js
+
+├── locales/
+
+│   ├── en.json
+
+│   └── fr.json
+
+ |     └── rw.json
+
+├── controllers/
+
+│   ├── authController.js
+
+│   ├── propertyController.js
+
+│   └── userController.js
+
+├── middleware/
+
+│   ├── auth.js
+
+│   └── validation.js
+
+├── models/
+
+│   ├── User.js
+
+│   ├── Property.js
+
+│   └── database.js
+
+├── public/
+
+│   ├── css/
+
+│   ├── js/
+
+│   ├── images/
+
+│   └── uploads/
+
+├── routes/
+
+│   ├── auth.js
+
+│   ├── properties.js
+
+│   └── index.js
+
+├── views/
+
+│   ├── partials/
+
+│   └── pages/
+
+ |                     |____ index.ejs
+
+├── .env
+
+├── app.js
+
+└── package.json
+
+and here is the database:
+
+-- Users Table
+
+CREATE TABLE users (
+
+    id INT PRIMARY KEY AUTO_INCREMENT,
+
+    first_name VARCHAR(100) NOT NULL,
+
+    last_name VARCHAR(100) NOT NULL,
+
+    email VARCHAR(255) UNIQUE NOT NULL,
+
+    phone VARCHAR(20) NOT NULL,
+
+    password_hash VARCHAR(255) NOT NULL,
+
+    user_type ENUM('tenant', 'landlord', 'admin') DEFAULT 'tenant',
+
+    is_verified BOOLEAN DEFAULT FALSE,
+
+    id_document VARCHAR(255),
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+
+);
+
+-- Properties Table
+
+CREATE TABLE properties (
+
+    id INT PRIMARY KEY AUTO_INCREMENT,
+
+    landlord_id INT NOT NULL,
+
+    title VARCHAR(255) NOT NULL,
+
+    description TEXT,
+
+    property_type ENUM('single_room', 'ghetto', 'apartment', 'house', 'commercial') NOT NULL,
+
+    price DECIMAL(10,2) NOT NULL,
+
+    currency ENUM('RWF', 'USD') DEFAULT 'RWF',
+
+    period ENUM('daily', 'weekly', 'monthly', 'yearly') DEFAULT 'monthly',
+
+    location VARCHAR(255) NOT NULL,
+
+    district VARCHAR(100) NOT NULL,
+
+    sector VARCHAR(100),
+
+    cell VARCHAR(100),
+
+    latitude DECIMAL(10,8),
+
+    longitude DECIMAL(11,8),
+
+    bedrooms INT,
+
+    bathrooms INT,
+
+    area_sqft INT,
+
+    is_furnished BOOLEAN DEFAULT FALSE,
+
+    has_kitchen BOOLEAN DEFAULT FALSE,
+
+    has_bathroom BOOLEAN DEFAULT FALSE,
+
+    has_internet BOOLEAN DEFAULT FALSE,
+
+    has_water BOOLEAN DEFAULT FALSE,
+
+    has_electricity BOOLEAN DEFAULT FALSE,
+
+    has_parking BOOLEAN DEFAULT FALSE,
+
+    has_security BOOLEAN DEFAULT FALSE,
+
+    proximity_university VARCHAR(100),
+
+    proximity_school VARCHAR(100),
+
+    proximity_hospital VARCHAR(100),
+
+    proximity_market VARCHAR(100),
+
+    status ENUM('active', 'inactive', 'rented', 'pending') DEFAULT 'pending',
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (landlord_id) REFERENCES users(id)
+
+);
+
+-- Property Images Table
+
+CREATE TABLE property_images (
+
+    id INT PRIMARY KEY AUTO_INCREMENT,
+
+    property_id INT NOT NULL,
+
+    image_url VARCHAR(255) NOT NULL,
+
+    is_primary BOOLEAN DEFAULT FALSE,
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (property_id) REFERENCES properties(id) ON DELETE CASCADE
+
+);
+
+-- Favorites Table
+
+CREATE TABLE favorites (
+
+    id INT PRIMARY KEY AUTO_INCREMENT,
+
+    user_id INT NOT NULL,
+
+    property_id INT NOT NULL,
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+
+    FOREIGN KEY (property_id) REFERENCES properties(id) ON DELETE CASCADE,
+
+    UNIQUE KEY unique_favorite (user_id, property_id)
+
+);
+
+-- Messages Table
+
+CREATE TABLE messages (
+
+    id INT PRIMARY KEY AUTO_INCREMENT,
+
+    sender_id INT NOT NULL,
+
+    receiver_id INT NOT NULL,
+
+    property_id INT,
+
+    message TEXT NOT NULL,
+
+    is_read BOOLEAN DEFAULT FALSE,
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (sender_id) REFERENCES users(id),
+
+    FOREIGN KEY (receiver_id) REFERENCES users(id),
+
+    FOREIGN KEY (property_id) REFERENCES properties(id)
+
+);
+

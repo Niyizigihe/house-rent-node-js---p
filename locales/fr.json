@@ -1,0 +1,284 @@
+{
+  "app": {
+    "name": "Rwanda House Rent",
+    "slogan": "Trouvez la Maison de Vos Rêves au Rwanda"
+  },
+  "navigation": {
+    "home": "Accueil",
+    "properties": "Propriétés",
+    "about": "À Propos",
+    "contact": "Contact",
+    "login": "Connexion",
+    "signup": "Inscription",
+    "logout": "Déconnexion",
+    "profile": "Profil",
+    "my_properties": "Mes Propriétés",
+    "favorites": "Favoris",
+    "ghettos": "Ghettos",
+    "single_rooms": "Chambres Simples",
+    "apartments": "Appartements",
+    "houses": "Maisons",
+    "admin_panel": "Panneau Admin"
+  },
+  "hero": {
+    "trusted": "Approuvé par des milliers de locataires au Rwanda",
+    "subtitle": "Découvrez des propriétés vérifiées de propriétaires de confiance dans toutes les grandes villes. Votre maison parfaite n'est qu'à une recherche.",
+    "search_placeholder": "Entrez la ville ou le district",
+    "property_type": "Type de Propriété",
+    "any_type": "Tous Types",
+    "min_price": "Prix Min",
+    "bedrooms": "Chambres",
+    "any": "Tous",
+    "search_properties": "Rechercher"
+  },
+  "search": {
+    "rent": "Louer",
+    "buy": "Acheter",
+    "commercial": "Commercial"
+  },
+  "property_types": {
+    "title": "Parcourir par Type de Propriété",
+    "subtitle": "Trouvez la propriété parfaite qui correspond à vos besoins",
+    "ghettos": "Ghettos",
+    "single_rooms": "Chambres Simples",
+    "apartments": "Appartements",
+    "houses": "Maisons",
+    "available": "disponible"
+  },
+  "featured": {
+    "title": "Propriétés en Vedette",
+    "subtitle": "Propriétés triées sur le volet juste pour vous"
+  },
+  "property": {
+    "badge": {
+      "single_room": "Chambre Simple",
+      "ghetto": "Ghetto",
+      "apartment": "Appartement",
+      "house": "Maison",
+      "commercial": "Commercial"
+    },
+    "studio": "Studio",
+    "view_details": "Voir les Détails"
+  },
+  "properties": {
+    "add_new": "Ajouter une Propriété",
+    "add_title": "Ajouter une Propriété",
+    "image": "Image",
+    "title": "Titre",
+    "price": "Prix",
+    "status": "Statut",
+    "actions": "Actions",
+    "edit": "Modifier",
+    "no_properties_landlord": "Vous n'avez encore listé aucune propriété.",
+    "add_success": "Propriété ajoutée! Elle est en attente d'approbation par l'admin.",
+    "add_image": "Ajouter une Image",
+    "image_info": "Ajoutez jusqu'à 10 images (Max 5Mo). La première sera l'image principale.",
+    "image_limit_reached": "Max 10 images atteint",
+    "primary_image": "Principale",
+    "map_error": "Impossible de charger la carte. Vérifiez votre clé API ou connexion.",
+    "submit_property": "Soumettre la Propriété pour Examen",
+    "type": "Type de Propriété",
+    "currency": "Devise",
+    "period": "Période",
+    "bedrooms": "Chambres",
+    "bathrooms": "Salles de bain",
+    "area": "Surface (sqft)",
+    "location": "Localisation (Adresse)",
+    "district": "District",
+    "sector": "Secteur (Optionnel)",
+    "cell": "Cellule (Optionnel)",
+    "map_info": "Optionnel: Cliquez sur la carte pour placer une épingle, ou déplacez le marqueur.",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "description": "Description",
+    "browse_all": "Parcourir toutes les propriétés disponibles",
+    "details_placeholder": "Détails de la propriété pour l'ID",
+    "edit_title": "Modifier la Propriété",
+    "edit_success": "Propriété mise à jour avec succès.",
+    "status_update_success": "Statut de la propriété mis à jour.",
+    "delete_success": "Propriété supprimée avec succès.",
+    "delete_error": "Échec de la suppression de la propriété.",
+    "error.not_found_or_auth": "Propriété non trouvée ou vous n'êtes pas autorisé.",
+    "error.image_limit_exceeded": "Limite d'images (10) dépassée. Veuillez supprimer des images avant d'en ajouter.",
+    "change_status": "Statut",
+    "delete": "Supprimer",
+    "save_changes": "Sauvegarder les Changements",
+    "current_images": "Images Actuelles",
+    "image_delete_info": "Cochez la case pour supprimer une image lors de la sauvegarde.",
+    "no_images_current": "Aucune image n'a été téléchargée pour cette propriété.",
+    "add_new_images": "Ajouter de Nouvelles Images",
+    "new_image": "Nouveau",
+    "modal_status.title": "Changer le Statut de la Propriété",
+    "modal_status.desc": "Mettez à jour la disponibilité de votre propriété. (Remarque: les propriétés en attente d'approbation ne peuvent pas être modifiées.)",
+    "modal_delete.title": "Supprimer la Propriété",
+    "modal_delete.desc1": "Êtes-vous sûr de vouloir supprimer cette propriété?",
+    "modal_delete.desc2": "Cette action est permanente et ne peut pas être annulée.",
+    "modal.cancel": "Annuler",
+    "modal.update": "Mettre à jour",
+    "todo": "Cette page est un espace réservé. Vous devez encore récupérer les détails complets de la propriété (images, description, etc.) depuis la base de données dans votre fichier routes/properties.js et les transmettre à cette vue.",
+    "section": {
+      "basic": "Informations de Base",
+      "location": "Localisation",
+      "amenities": "Équipements",
+      "proximity": "À Proximité (Optionnel)",
+      "images": "Images de la Propriété"
+    },
+    "placeholder": {
+      "title": "ex: Joli Appartement 2ch à Kacyiru",
+      "description": "Décrivez votre propriété en détail. Mentionnez les caractéristiques...",
+      "location": "ex: Kacyiru, KG 123 St"
+    },
+    "period_list": {
+      "monthly": "Mensuel",
+      "daily": "Quotidien",
+      "weekly": "Hebdomadaire",
+      "yearly": "Annuel"
+    },
+    "amenities": {
+      "furnished": "Meublé",
+      "kitchen": "Cuisine",
+      "bathroom": "Salle de bain",
+      "internet": "Internet",
+      "water": "Eau",
+      "electricity": "Électricité",
+      "parking": "Parking",
+      "security": "Sécurité"
+    },
+    "proximity": {
+      "university": "Université Proche",
+      "school": "École Proche",
+      "hospital": "Hôpital Proche",
+      "market": "Marché Proche"
+    },
+    "status_list": {
+      "pending": "En attente",
+      "active": "Active",
+      "rented": "Louée",
+      "inactive": "Inactive"
+    },
+    "error": {
+      "file_size": "Image trop volumineuse. Max 5Mo.",
+      "title_required": "Le titre est requis",
+      "title_length": "Le titre doit faire 10-255 caractères",
+      "desc_required": "La description est requise",
+      "desc_length": "La description doit faire au moins 50 caractères",
+      "type_invalid": "Type de propriété invalide",
+      "price_invalid": "Prix invalide (doit être > 0)",
+      "currency_invalid": "Devise invalide",
+      "period_invalid": "Période de paiement invalide",
+      "location_required": "Localisation requise",
+      "district_required": "District requis",
+      "image_required": "Vous devez télécharger au moins une image"
+    }
+  },
+  "features": {
+    "title": "Pourquoi Nous Choisir",
+    "subtitle": "Découvrez la meilleure plateforme de location immobilière au Rwanda",
+    "verified": {
+      "title": "100% Vérifié",
+      "description": "Chaque propriété est rigoureusement vérifiée pour garantir la qualité et l'authenticité pour votre tranquillité d'esprit."
+    },
+    "instant": {
+      "title": "Réservation Instantanée",
+      "description": "Trouvez et réservez votre maison parfaite en quelques minutes grâce à notre processus de réservation simplifié."
+    },
+    "support": {
+      "title": "Support 24/7",
+      "description": "Notre équipe de support dédiée est toujours disponible pour vous aider avec toutes vos questions ou préoccupations."
+    }
+  },
+  "stats": {
+    "properties_listed": "Propriétés Listées",
+    "cities_covered": "Villes Couvertes",
+    "verified_landlords": "Propriétaires Vérifiés"
+  },
+  "cta": {
+    "title": "Prêt à Trouver Votre Maison Parfaite?",
+    "subtitle": "Rejoignez des milliers de locataires satisfaits qui ont trouvé la maison de leurs rêves grâce à notre plateforme",
+    "browse": "Parcourir les Propriétés",
+    "register": "Créer un Compte"
+  },
+  "footer": {
+    "description": "Votre partenaire de confiance pour trouver la maison parfaite au Rwanda. Nous connectons les locataires avec des propriétés vérifiées dans toutes les grandes villes.",
+    "quick_links": "Liens Rapides",
+    "properties": "Types de Propriétés",
+    "contact_info": "Infos Contact",
+    "rights_reserved": "Tous droits réservés"
+  },
+  "common": {
+    "no_properties": "Aucune Propriété Trouvée",
+    "check_back": "Revenez plus tard pour de nouvelles annonces",
+    "server_error": "Erreur de Serveur",
+    "server_error_message": "Une erreur inattendue s'est produite. Veuillez réessayer plus tard."
+  },
+  "auth": {
+    "register": "Inscription",
+    "login": "Connexion",
+    "login_subtitle": "Content de vous revoir! Connectez-vous à votre compte.",
+    "register_subtitle": "Créez votre compte pour commencer.",
+    "email": "Adresse E-mail",
+    "password": "Mot de passe",
+    "no_account": "Vous n'avez pas de compte?",
+    "signup_now": "Inscrivez-vous maintenant",
+    "already_account": "Vous avez déjà un compte?",
+    "login_now": "Connectez-vous",
+    "first_name": "Prénom",
+    "last_name": "Nom",
+    "phone": "Téléphone",
+    "i_am_a": "Je suis un...",
+    "tenant": "Locataire (Cherche un logement)",
+    "landlord": "Propriétaire (Met en location un logement)",
+    "confirm_password": "Confirmer le mot de passe",
+    "register_success": "Inscription réussie! Veuillez vous connecter.",
+    "register_error": "Une erreur s'est produite lors de l'inscription. Veuillez réessayer.",
+    "login_error": "Une erreur s'est produite. Veuillez réessayer.",
+    "invalid_credentials": "E-mail ou mot de passe invalide.",
+    "first_name_required": "Le prénom est requis",
+    "first_name_length": "Le prénom doit contenir 2 à 100 caractères",
+    "last_name_required": "Le nom de famille est requis",
+    "last_name_length": "Le nom de famille doit contenir 2 à 100 caractères",
+    "email_invalid": "Veuillez entrer une adresse e-mail valide",
+    "email_in_use": "Cette adresse e-mail est déjà utilisée",
+    "phone_invalid": "Un numéro de téléphone rwandais valide est requis (ex: +2507... ou 07...)",
+    "password_length": "Le mot de passe doit comporter au moins 8 caractères",
+    "password_complexity": "Le mot de passe doit contenir au moins une majuscule, une minuscule et un chiffre",
+    "password_mismatch": "Les mots de passe ne correspondent pas",
+    "user_type_invalid": "Veuillez sélectionner un type d'utilisateur valide",
+    "password_required": "Le mot de passe est requis",
+    "please_log_in": "Veuillez vous connecter pour voir cette page.",
+    "not_authorized": "Vous n'êtes pas autorisé à voir cette page.",
+    "pending": {
+      "title": "Vérification de Compte en Attente",
+      "title_suspended": "Compte Suspendu",
+      "status_pending": "En attente",
+      "status_suspended": "Suspendu",
+      "message": "Votre compte propriétaire est en cours d'examen par notre équipe. Nous vous informerons par e-mail une fois la vérification terminée. Cela prend généralement 1 à 2 jours ouvrables.",
+      "message_suspended": "Votre compte propriétaire a été suspendu. Veuillez consulter le message de notre équipe d'administration ci-dessous.",
+      "admin_message": "Message de l'administrateur:"
+    }
+  },
+  "admin": {
+    "dashboard_title": "Tableau de Bord Admin",
+    "landlord_requests": "Vérification des Propriétaires",
+    "name": "Nom",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "status": "Statut",
+    "action": "Action",
+    "view": "Voir",
+    "pending": "En attente",
+    "verified": "Vérifié",
+    "suspended": "Suspendu",
+    "no_landlords": "Aucun propriétaire trouvé.",
+    "user_details": "Détails du Propriétaire",
+    "current_message": "Message Actuel",
+    "update_status": "Mettre à jour le Statut",
+    "reason_for_suspension": "Raison (si suspension)",
+    "reason_placeholder": "Entrez la raison de la suspension...",
+    "submit_update": "Mettre à jour",
+    "user_not_found": "Propriétaire non trouvé.",
+    "invalid_status": "Statut invalide sélectionné.",
+    "update_success_msg": "Statut du propriétaire mis à jour avec succès.",
+    "update_error_msg": "Échec de la mise à jour du statut du propriétaire."
+  }
+}
